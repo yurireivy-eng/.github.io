@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>TICKA｜事業提案 Brand Proposal</title>
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  :root{
+    --charcoal:#3B3733; --charcoal-deep:#2A2723; --offwhite:#F3F1EC;
+    --dusty:#71828E; --dusty-deep:#4F5C63; --text:#4A473F; --hair:#DEDAD1;
+    --tint:rgba(113,130,142,0.08);
+  }
+  html{ scroll-behavior:smooth; }
+  html,body{ background:#fff; color:var(--text); font-family:"Noto Sans CJK JP","Noto Sans JP","Noto Color Emoji",sans-serif; font-size:14px; }
+  a{ color:inherit; text-decoration:none; }
+  .gothic{ font-family:"Noto Sans CJK JP Light","Noto Sans CJK JP",sans-serif; font-weight:400; }
+  .latin{ font-family:"Poppins","Century Gothic",sans-serif; font-weight:600; }
+
+  /* Header (shared) */
+  header{ display:flex; align-items:center; justify-content:space-between; padding:22px 48px; border-bottom:1px solid var(--hair); }
+  .logo{ font-family:"Poppins","Century Gothic",sans-serif; font-weight:700; font-size:22px; letter-spacing:1px; color:var(--charcoal); }
+  .logo span{ font-family:"Noto Sans CJK JP Light","Noto Sans CJK JP",sans-serif; font-weight:400; font-size:0.62em; }
+  nav.main-nav{ display:flex; gap:40px; }
+  nav.main-nav a{ font-size:13px; letter-spacing:2px; font-weight:700; color:var(--charcoal); text-transform:uppercase; }
+  nav.main-nav a.active{ color:var(--dusty-deep); border-bottom:2px solid var(--dusty-deep); padding-bottom:4px; }
+  .head-icons{ display:flex; gap:22px; font-size:13px; letter-spacing:1px; color:var(--dusty-deep); }
+
+  /* Hero */
+  .plan-hero{ position:relative; height:460px; background:#EFEDE7 url('assets/cover-bg-blur.jpg') center/cover no-repeat; display:flex; align-items:center; }
+  .plan-hero::before{ content:""; position:absolute; inset:0; background:rgba(243,241,236,0.46); }
+  .plan-hero-inner{ position:relative; z-index:1; max-width:900px; margin:0 auto; text-align:center; padding:0 40px; }
+  .plan-eyebrow{ font-size:12px; letter-spacing:5px; font-weight:700; color:var(--dusty-deep); text-transform:uppercase; }
+  .plan-h1{ font-family:"Noto Sans CJK JP Light","Noto Sans CJK JP",sans-serif; font-weight:400; font-size:34px; color:var(--charcoal); margin-top:18px; line-height:1.55; }
+  .plan-h1 .brand{ font-family:"Poppins","Century Gothic",sans-serif; font-weight:700; }
+  .plan-sub{ font-size:13.5px; color:var(--dusty-deep); margin-top:16px; line-height:1.8; }
+  .plan-hero-meta{ font-size:11px; color:#6B675F; margin-top:26px; letter-spacing:1px; }
+
+  /* Chapter nav */
+  .chapter-nav-wrap{ position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--hair); }
+  .chapter-nav{ display:flex; gap:6px; overflow-x:auto; padding:14px 48px; max-width:1240px; margin:0 auto; }
+  .chapter-nav a{ flex:none; font-size:11px; letter-spacing:0.5px; font-weight:700; color:var(--dusty-deep); background:var(--offwhite); border:1px solid var(--hair); border-radius:20px; padding:7px 16px; white-space:nowrap; }
+  .chapter-nav a:hover{ background:var(--charcoal); color:#fff; border-color:var(--charcoal); }
+
+  /* Sections */
+  .plan-section{ padding:76px 48px; border-bottom:1px solid var(--hair); }
+  .plan-section.tint{ background:#FAF9F6; }
+  .plan-wrap{ max-width:980px; margin:0 auto; }
+  .plan-wrap.wide{ max-width:1100px; }
+  .chapter-tag{ display:flex; align-items:center; gap:12px; }
+  .chapter-num{ font-family:"Poppins","Century Gothic",sans-serif; font-weight:700; font-size:12px; color:#fff; background:var(--charcoal); border-radius:50%; width:26px; height:26px; display:flex; align-items:center; justify-content:center; flex:none; }
+  .chapter-eyebrow{ font-size:11px; letter-spacing:3px; font-weight:700; color:var(--dusty-deep); text-transform:uppercase; }
+  .chapter-title{ font-family:"Noto Sans CJK JP Light","Noto Sans CJK JP",sans-serif; font-weight:400; font-size:25px; color:var(--charcoal); margin-top:16px; line-height:1.5; max-width:820px; }
+  .chapter-lede{ font-size:12.5px; color:var(--dusty-deep); margin-top:12px; line-height:1.75; max-width:760px; }
+  .chapter-body{ margin-top:38px; }
+
+  /* KPI row */
+  .kpi-row{ display:flex; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); }
+  .kpi-item{ flex:1; text-align:center; padding:26px 10px; border-left:1px solid var(--hair); }
+  .kpi-item:first-child{ border-left:none; }
+  .kpi-num{ font-family:"Poppins","Century Gothic",sans-serif; font-weight:700; font-size:30px; color:var(--charcoal); }
+  .kpi-num small{ font-size:15px; font-weight:600; }
+  .kpi-label{ font-size:10.5px; letter-spacing:1px; color:var(--dusty-deep); text-transform:uppercase; margin-top:8px; }
+
+  /* Info list */
+  .info-list{ margin-top:8px; }
+  .info-row{ display:flex; gap:28px; padding:16px 0; border-bottom:1px solid var(--hair); }
+  .info-key{ width:150px; flex:none; font-size:12px; font-weight:700; color:var(--charcoal); }
+  .info-val{ flex:1; font-size:13px; line-height:1.75; }
+
+  /* Cards */
+  .plan-grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+  .plan-grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .plan-card{ border:1px solid var(--hair); border-radius:4px; padding:30px; background:#fff; }
+  .plan-kicker{ font-size:11px; font-weight:700; letter-spacing:1.5px; color:var(--charcoal); text-transform:uppercase; margin-bottom:14px; }
+  ul.plan-list{ list-style:none; }
+  ul.plan-list li{ position:relative; padding-left:16px; margin-bottom:11px; font-size:13px; line-height:1.7; }
+  ul.plan-list li::before{ content:"―"; position:absolute; left:0; color:var(--dusty); }
+  .verify-ok, .verify-pending{ display:inline-block; margin-left:8px; padding:1px 8px; border-radius:8px; font-size:9.5px; font-weight:700; letter-spacing:0.5px; vertical-align:middle; }
+  .verify-ok{ background:#EAF0EC; color:#4C7A5E; }
+  .verify-pending{ background:#F5EEE3; color:#A67C3D; }
+
+  /* Persona */
+  .persona-name{ font-size:18px; font-weight:700; color:var(--charcoal); }
+  .persona-tag{ font-size:11.5px; color:var(--dusty-deep); margin-top:3px; margin-bottom:16px; }
+  .persona-row{ font-size:12.5px; margin-bottom:11px; line-height:1.7; }
+  .persona-row b{ color:var(--charcoal); }
+  .pain-box{ background:var(--tint); border-left:3px solid var(--dusty); padding:13px 16px; margin-top:14px; font-size:12.5px; line-height:1.65; border-radius:0 4px 4px 0; }
+
+  /* Colour + value */
+  .circle-row{ display:flex; gap:30px; margin-top:14px; }
+  .circle-swatch{ display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; width:110px; }
+  .circle-swatch .dot{ width:56px; height:56px; border-radius:50%; border:1px solid rgba(0,0,0,0.08); }
+  .circle-swatch .feel{ font-size:12px; font-weight:700; color:var(--charcoal); }
+  .circle-swatch .hex{ font-size:10px; color:#A6A196; }
+  .value-card{ border:1px solid var(--hair); border-radius:4px; padding:22px; }
+  .value-num{ font-family:"Poppins","Century Gothic",sans-serif; font-size:24px; font-weight:700; color:var(--dusty); }
+  .value-title{ font-size:14.5px; font-weight:700; color:var(--charcoal); margin:10px 0 6px; }
+  .value-desc{ font-size:12px; color:var(--text); line-height:1.65; }
+
+  /* Brand-within-brand line system */
+  .line-showcase{ margin-top:32px; }
+  .line-mini-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:16px; }
+  .line-mini-card{ position:relative; height:190px; border-radius:4px; overflow:hidden; background-size:cover; background-position:center; display:flex; flex-direction:column; justify-content:flex-end; padding:14px; }
+  .line-mini-card::before{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(20,18,16,0.72), rgba(20,18,16,0.05) 60%); }
+  .line-mini-no{ position:relative; font-family:"Poppins","Century Gothic",sans-serif; font-size:10px; letter-spacing:1.5px; color:rgba(255,255,255,0.75); }
+  .line-mini-en{ position:relative; font-family:"Poppins","Century Gothic",sans-serif; font-size:16px; font-weight:700; color:#fff; margin-top:2px; }
+  .line-mini-jp{ position:relative; font-size:10.5px; color:rgba(255,255,255,0.9); margin-top:4px; line-height:1.5; }
+  .line-mini-tag{ position:relative; font-size:9px; letter-spacing:1px; color:rgba(255,255,255,0.8); margin-top:6px; text-transform:uppercase; }
+  .lm-axis{ background:linear-gradient(135deg,#3A3833,#57534A); }
+  .lm-forge{ background:linear-gradient(135deg,#8B8F91,#54585B); }
+  .lm-trek{ background:linear-gradient(135deg,#6E6B54,#48462E); }
+  .lm-dash{ background:linear-gradient(135deg,#37474A,#1F2B29); }
+  .lm-mist{ background:linear-gradient(135deg,#CDD3D6,#A7B2BA); }
+  .lm-bloom{ background:linear-gradient(135deg,#CBA490,#A6735A); }
+  .lm-muse{ background:linear-gradient(135deg,#E6DBC7,#C7B591); }
+
+  /* Name candidates */
+  .name-card{ border:1px solid var(--hair); border-radius:4px; padding:26px 28px; }
+  .name-word{ font-family:"Poppins","Century Gothic",sans-serif; font-size:28px; font-weight:700; color:var(--charcoal); letter-spacing:0.5px; }
+  .name-reading{ font-size:12px; color:var(--dusty-deep); margin-top:4px; }
+  .name-origin{ font-size:12.5px; margin-top:12px; line-height:1.65; }
+  .name-fit{ font-size:12.5px; margin-top:6px; line-height:1.65; color:var(--text); }
+  .name-origin b, .name-fit b{ color:var(--charcoal); }
+  .name-check{ font-size:12px; margin-top:10px; line-height:1.65; padding-top:10px; border-top:1px solid var(--hair); color:var(--text); }
+  .name-check b{ color:var(--charcoal); }
+  .name-badge{ display:inline-block; font-size:10px; font-weight:700; letter-spacing:0.5px; padding:2px 9px; border-radius:8px; margin-left:8px; vertical-align:middle; }
+  .name-badge.risk-low{ background:#EAF0EC; color:#4C7A5E; }
+  .name-badge.risk-mid{ background:#F5EEE3; color:#A67C3D; }
+  .name-badge.risk-high{ background:#F5E4E1; color:#B24A3D; }
+
+  /* Table */
+  table.plan-table{ width:100%; border-collapse:collapse; font-size:12.5px; }
+  table.plan-table th{ text-align:left; padding:11px 14px; border-bottom:2px solid var(--charcoal); font-size:10.5px; letter-spacing:1px; text-transform:uppercase; color:var(--charcoal); font-weight:700; }
+  table.plan-table td{ padding:13px 14px; border-bottom:1px solid var(--hair); line-height:1.6; }
+  table.plan-table tr:last-child td{ border-bottom:none; }
+
+  /* Pills */
+  .pill{ display:inline-block; padding:3px 12px; border-radius:10px; background:var(--offwhite); border:1px solid var(--hair); font-size:10.5px; color:var(--dusty-deep); font-weight:700; }
+
+  /* UX flow */
+  .ux-flow-item{ display:flex; gap:14px; align-items:flex-start; margin-bottom:16px; }
+  .ux-flow-num{ width:26px; height:26px; border-radius:50%; background:var(--charcoal); color:#fff; font-size:11.5px; font-weight:700; display:flex; align-items:center; justify-content:center; flex:none; }
+  .ux-flow-text{ font-size:13px; line-height:1.7; padding-top:2px; }
+
+  /* TAM SAM SOM (reused) */
+  .tsm-wrap{ display:flex; gap:60px; align-items:center; flex-wrap:wrap; }
+  .tsm-circles{ position:relative; width:300px; height:300px; flex:none; }
+  .tsm-ring{ position:absolute; border-radius:50%; text-align:center; }
+  .tsm-tam{ width:300px; height:300px; top:0; left:0; background:#FAF9F6; border:1px solid var(--hair); padding-top:15px; }
+  .tsm-sam{ width:220px; height:220px; top:40px; left:40px; background:var(--offwhite); border:1px solid var(--hair); padding-top:14px; }
+  .tsm-som{ width:140px; height:140px; top:80px; left:80px; background:var(--charcoal); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .tsm-tag{ font-size:10.5px; font-weight:700; letter-spacing:1.5px; color:var(--dusty-deep); }
+  .tsm-som .tsm-tag{ color:#C7CDD1; }
+  .tsm-value{ font-family:"Poppins","Century Gothic",sans-serif; font-size:16px; font-weight:600; color:var(--charcoal); margin-top:4px; }
+  .tsm-som .tsm-value{ color:#fff; font-size:13.5px; margin-top:6px; padding:0 10px; line-height:1.35; }
+  .tsm-legend{ flex:1; min-width:320px; display:flex; flex-direction:column; justify-content:center; gap:22px; }
+  .tsm-legend-item{ display:flex; gap:14px; align-items:flex-start; }
+  .tsm-legend-dot{ width:12px; height:12px; border-radius:50%; flex:none; margin-top:4px; }
+  .tsm-legend-label{ font-size:13px; font-weight:700; color:var(--charcoal); }
+  .tsm-legend-def{ font-size:12px; color:var(--dusty-deep); line-height:1.6; margin-top:4px; }
+  .reason-item{ display:flex; gap:10px; align-items:flex-start; font-size:12.5px; line-height:1.7; }
+  .reason-item .rd{ color:var(--dusty); flex:none; }
+
+  /* Positioning map */
+  .map-box{ position:relative; width:100%; height:380px; border:1px solid var(--hair); background:#fff; border-radius:4px; }
+  .map-axis-label{ position:absolute; font-size:11px; font-weight:700; color:var(--dusty-deep); }
+  .map-dot{ position:absolute; width:11px; height:11px; border-radius:50%; background:var(--dusty); transform:translate(-50%,-50%); }
+  .map-dot.self{ width:16px; height:16px; background:var(--charcoal); box-shadow:0 0 0 5px rgba(59,55,51,0.16); }
+  .map-label{ position:absolute; font-size:10.5px; transform:translate(-50%,6px); white-space:nowrap; color:var(--text); }
+  .map-label.self{ font-weight:700; color:var(--charcoal); }
+
+  /* Chart */
+  .chart-legend{ display:flex; gap:20px; margin-top:10px; font-size:11px; color:var(--dusty-deep); }
+  .chart-legend i{ display:inline-block; width:12px; height:2.5px; margin-right:6px; vertical-align:middle; }
+
+  /* Milestone */
+  .milestone-card{ border:1px solid var(--hair); border-radius:4px; padding:20px 22px; }
+  .milestone-period{ display:inline-block; background:var(--charcoal); color:#fff; font-size:11px; font-weight:700; padding:5px 13px; border-radius:3px; letter-spacing:0.5px; margin-bottom:12px; }
+  .risk-item{ font-size:12.5px; line-height:1.7; padding:10px 0; border-bottom:1px dashed var(--hair); }
+  .risk-item:last-child{ border-bottom:none; }
+  .risk-item b{ color:var(--charcoal); }
+
+  .small{ font-size:11px; color:var(--dusty-deep); }
+  .source-note{ font-size:10.5px; color:#A6A196; font-style:italic; line-height:1.7; margin-top:26px; }
+
+  /* Gantt / launch schedule */
+  .gantt-card{ border:1px solid var(--hair); border-radius:4px; padding:26px 26px 22px; background:#fff; margin-top:22px; }
+  .gantt-axis{ display:grid; grid-template-columns:214px 1fr; }
+  .gantt-axis-months{ display:flex; border-bottom:1px solid var(--hair); }
+  .gantt-axis-month{ flex:1; text-align:center; font-size:10px; font-weight:700; letter-spacing:1px; color:var(--dusty-deep); padding-bottom:6px; }
+  .gantt-axis-weeks{ display:flex; }
+  .gantt-week{ flex:1; text-align:center; font-size:9px; color:#A6A196; padding:5px 0 9px; }
+  .gantt-body{ margin-top:2px; }
+  .gantt-phase{ margin-top:16px; }
+  .gantt-phase-header{ display:flex; align-items:center; gap:9px; padding:6px 0 5px; }
+  .gantt-phase-dot{ width:10px; height:10px; border-radius:2px; flex:none; }
+  .gantt-phase-name{ font-size:12px; font-weight:700; color:var(--charcoal); }
+  .gantt-phase-count{ font-size:10px; color:var(--dusty-deep); margin-left:2px; }
+  .gantt-row{ display:grid; grid-template-columns:214px 1fr; align-items:center; border-bottom:1px solid #F0EEE9; }
+  .gantt-row-label{ font-size:11px; padding:6px 12px 6px 0; line-height:1.4; color:var(--text); display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .gantt-row-label .wid{ font-size:9px; color:#A6A196; font-family:"Poppins","Century Gothic",sans-serif; flex:none; }
+  .gantt-badge{ font-size:8px; font-weight:700; padding:1px 6px; border-radius:8px; flex:none; background:var(--tint); color:var(--dusty-deep); letter-spacing:0.3px; }
+  .gantt-badge.lead{ background:rgba(169,143,115,0.16); color:#8C6F4E; }
+  .gantt-badge.launch{ font-family:"Poppins","Century Gothic",sans-serif; background:var(--charcoal); color:#fff; letter-spacing:0.8px; }
+  .gantt-track{ position:relative; height:24px; background-image:linear-gradient(to right, var(--hair) 1px, transparent 1px); background-size:calc(100%/12) 100%; }
+  .gantt-bar{ position:absolute; top:5px; height:14px; border-radius:3px; }
+  .gantt-bar.p0{ background:#3B3733; }
+  .gantt-bar.p1{ background:#71828E; }
+  .gantt-bar.p2{ background:#9D9B99; }
+  .gantt-bar.p3{ background:#A98F73; }
+  .gantt-bar.p4{ background:#8CA0A6; }
+  .gantt-bar.p5{ background:#4F5C63; }
+  .gantt-bar.launch{ background:var(--charcoal); box-shadow:0 0 0 3px rgba(59,55,51,0.16); }
+  .gantt-legend{ display:flex; flex-wrap:wrap; gap:16px 22px; margin-top:20px; padding-top:16px; border-top:1px solid var(--hair); }
+  .gantt-legend-item{ display:flex; align-items:center; gap:7px; font-size:10.5px; color:var(--dusty-deep); }
+  .gantt-legend-item i{ width:11px; height:11px; border-radius:2px; display:inline-block; flex:none; }
+  .gantt-legend-item i.p0{ background:#3B3733; } .gantt-legend-item i.p1{ background:#71828E; }
+  .gantt-legend-item i.p2{ background:#9D9B99; } .gantt-legend-item i.p3{ background:#A98F73; }
+  .gantt-legend-item i.p4{ background:#8CA0A6; } .gantt-legend-item i.p5{ background:#4F5C63; }
+  .gantt-ongoing{ display:flex; gap:16px; flex-wrap:wrap; margin-top:14px; }
+  .gantt-ongoing-item{ flex:1; min-width:220px; border:1px solid var(--hair); border-radius:4px; padding:16px 18px; background:#fff; }
+
+  /* Visual identity link-out */
+  .visual-cta{ display:flex; align-items:center; gap:26px; border:1px solid var(--hair); border-radius:4px; padding:26px; background:#fff; }
+  .visual-cta img{ width:130px; height:130px; border-radius:50%; object-fit:cover; flex:none; border:1px solid var(--hair); }
+  .visual-cta a.go{ display:inline-block; margin-top:14px; padding:11px 24px; background:var(--charcoal); color:#fff; font-size:11.5px; letter-spacing:1.5px; font-weight:700; border-radius:2px; text-transform:uppercase; }
+
+  footer{ border-top:1px solid var(--hair); padding:40px 48px; display:flex; justify-content:space-between; align-items:center; }
+  .foot-logo{ font-family:"Poppins","Century Gothic",sans-serif; font-weight:700; font-size:15px; color:var(--charcoal); }
+  .foot-links{ display:flex; gap:26px; font-size:11px; color:var(--dusty-deep); letter-spacing:0.5px; }
+  .foot-copy{ font-size:10.5px; color:#A6A196; }
+
+  @media print{ .chapter-nav-wrap{ position:static; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">TICKA</div>
+  <nav class="main-nav">
+    <a href="index.html#size">SIZE</a>
+    <a href="index.html#products">ALL BANDS</a>
+    <a href="index.html#collection">COLLECTION</a>
+    <a href="proposal.html" class="active">PROPOSAL</a>
+  </nav>
+  <div class="head-icons"><span>SEARCH</span><span>BAG (0)</span></div>
+</header>
+
+<section class="plan-hero">
+  <div class="plan-hero-inner">
+    <div class="plan-eyebrow">Brand Proposal</div>
+    <div class="plan-h1"><span class="brand">TICKA</span><br class="gothic">Apple Watch周辺機器ブランド　事業提案</div>
+    <div class="plan-sub">「あなたの時間は、あなたが決める。」— 選ぶ迷いを、自分で決める時間に変える、Apple Watchバンドブランドの立ち上げ提案です。</div>
+    <div class="plan-hero-meta">Reivy Inc. / Brand Hatch　　2026年2月</div>
+  </div>
+</section>
+
+<div class="chapter-nav-wrap">
+  <div class="chapter-nav">
+    <a href="#summary">01 事業サマリー</a>
+    <a href="#vision">02 課題・ビジョン</a>
+    <a href="#market">03 市場機会</a>
+    <a href="#target">04 ターゲット</a>
+    <a href="#concept">05 ブランドコンセプト</a>
+    <a href="#positioning">06 ポジショニング</a>
+    <a href="#product">07 商品・価格</a>
+    <a href="#visual">08 ビジュアル・EC</a>
+    <a href="#channel">09 チャネル</a>
+    <a href="#marketing">10 マーケティング</a>
+    <a href="#roadmap">11 ロードマップ</a>
+    <a href="#schedule">12 ローンチスケジュール</a>
+    <a href="#kpi">13 主要KPI</a>
+    <a href="#risk">14 リスク・次の一手</a>
+  </div>
+</div>
+
+<!-- 01 事業サマリー -->
+<section class="plan-section" id="summary">
+  <div class="plan-wrap">
+    <div class="chapter-tag"><div class="chapter-num">01</div><div class="chapter-eyebrow">Executive Summary</div></div>
+    <div class="chapter-title">一体型ケースとセット買い設計で、目標AOVを底上げする。</div>
+    <div class="chapter-lede">数値は「TICKA｜Apple Watch周辺ブランド 事業計画」1期目（2026年1月〜12月）の前提に基づく。詳細は次章以降で分解します。</div>
+    <div class="chapter-body">
+      <div class="kpi-row">
+        <div class="kpi-item"><div class="kpi-num">¥29.3<small>M</small></div><div class="kpi-label">初年度売上目標</div></div>
+        <div class="kpi-item"><div class="kpi-num">¥8,500</div><div class="kpi-label">目標AOV</div></div>
+        <div class="kpi-item"><div class="kpi-num">3,447<small>件</small></div><div class="kpi-label">年間受注件数</div></div>
+        <div class="kpi-item"><div class="kpi-num">60<small>%</small></div><div class="kpi-label">粗利率（原価率40%）</div></div>
+      </div>
+      <div class="info-list">
+        <div class="info-row"><div class="info-key">ブランド一文説明</div><div class="info-val">「自分の時間は、自分で決める男女兼用バンド」。色・サイズ・素材・シーン、どこから選んでもたどり着けるコーディネート提案とUGCで、選ぶ迷いをなくす。</div></div>
+        <div class="info-row"><div class="info-key">コアターゲット</div><div class="info-val">性別を問わず20〜30代。おしゃれへのこだわりが強い層に限定せず、シーンに合わせて複数本を使い分けたいという実用的なニーズを持つ、幅広い層。</div></div>
+        <div class="info-row"><div class="info-key">価格帯</div><div class="info-val">単品¥1,900〜7,980円（BELTIESと同水準）＋一体型ケース¥14,800〜15,800円（新規シグネチャーSKU）</div></div>
+        <div class="info-row"><div class="info-key">チャネル構成</div><div class="info-val">初年度は自社EC 100%。ブランディング醸成と数値検証を完結させ、実績を作った上で他チャネルへ段階展開。</div></div>
+        <div class="info-row"><div class="info-key">差別化ポイント</div><div class="info-val">①コンテンツ量・マイクロインフルエンサーによる非SEO流入　②LINE・SNSなど非検索依存チャネル　③名前付きサブブランドと実例UGCによる「選びやすさ」</div></div>
+      </div>
+      <div class="plan-card" style="margin-top:30px; display:flex; gap:30px; align-items:center; flex-wrap:wrap;">
+        <div style="flex:1; min-width:260px;">
+          <div class="plan-kicker">AOV¥8,500の設計ロジック</div>
+          <div style="font-size:12.5px; line-height:1.7;">BELTIES同様の単品構成だけではAOVは¥4,000円台で頭打ちになるため、送料無料ライン¥8,000を軸にしたセット買い誘導と、新規の一体型ケース（¥15,000程度）というシグネチャーSKUを掛け合わせる設計にする。</div>
+        </div>
+        <div style="display:flex; gap:14px; flex:none;">
+          <div style="text-align:center;"><div class="kpi-num" style="font-size:19px;">¥8,000</div><div class="kpi-label">セット買い平均（93%）</div></div>
+          <div style="text-align:center;"><div class="kpi-num" style="font-size:19px;">¥15,000</div><div class="kpi-label">一体型ケース（7%）</div></div>
+          <div style="text-align:center; background:var(--charcoal); padding:10px 16px; border-radius:4px;"><div class="kpi-num" style="font-size:19px; color:#fff;">¥8,500</div><div class="kpi-label" style="color:#D7D3CB;">ブレンドAOV</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 課題・ビジョン -->
+<section class="plan-section tint" id="vision">
+  <div class="plan-wrap">
+    <div class="chapter-tag"><div class="chapter-num">02</div><div class="chapter-eyebrow">Problem &amp; Vision</div></div>
+    <div class="chapter-title">BELTIESが証明した需要の受け皿となり、そのシェアの一部を世界観で巻き取る。</div>
+    <div class="chapter-lede">ドロップシッピングでも「ブランディング」と「売り方」の2軸で既存ブランドに勝つ道筋を定義します。</div>
+    <div class="chapter-body plan-grid-2">
+      <div class="plan-card">
+        <div class="plan-kicker">生活者の課題</div>
+        <ul class="plan-list">
+          <li>サイズが合わず失敗するのが怖く、通販でのバンド購入をためらう。Apple公式コミュニティにもバンドのサイズ交換・返品に関する相談スレッドが継続的に立っており、複数の専門店が独自の「サイズ選びガイド」を用意しているほど、カテゴリ全体で実在する不安である<span class="verify-ok">検証済み</span></li>
+          <li>ベルティーズは6,000点超のSKUを抱える一方、選択肢が多すぎて「結局どれを選べばいいかわからない」という比較検討疲れも生まれやすい構造にある（SKU規模から推測される構造的課題）</li>
+        </ul>
+      </div>
+      <div class="plan-card">
+        <div class="plan-kicker">ビジョン</div>
+        <div class="gothic" style="font-size:21px; color:var(--charcoal); line-height:1.6;">「選ぶ迷いを、自分で決める時間に変える。」</div>
+        <div style="font-size:12.5px; margin-top:16px; line-height:1.7;">BELTIESは比較検討の場として最大の強みを持つ一方、ブランドとしての世界観・品質の一貫性・「自分の時間の決め方」の提案までは踏み込めていない。本ブランドは、BELTIESが既に掘り起こした比較検討層の一部を、ブランディングと売り方で確度高く受け止める。</div>
+      </div>
+    </div>
+    <div class="plan-card" style="margin-top:26px;">
+      <div class="plan-kicker">BELTIESのシェアを奪うための2つの訴求軸</div>
+      <div class="plan-grid-2">
+        <div style="font-size:12.5px; line-height:1.7;"><b style="color:var(--charcoal);">①ブランディング：</b>選択肢の多さによる「選ぶ疲れ」を、一貫した世界観と、名前付きサブブランドによる「選び方の提案」という明確な軸に置き換える</div>
+        <div style="font-size:12.5px; line-height:1.7;"><b style="color:var(--charcoal);">②マーケティング：</b>BELTIES経由で比較検討している指名検索・SNS流入層に対し、コンテンツ量とUGCで「選ぶ理由」を先回りして提示する</div>
+      </div>
+    </div>
+    <div class="source-note">出所：BELTIES概要・SKU規模の確認記事（tsuhan-hyouban.com「BELTIESの口コミや評判について」／smashol.shop「Apple Watchバンド専門店『BELTIES』の口コミや評判は事実か検証」／9pods.shop「BELTIESの口コミと評判を検証」／gajeru.jp「Apple Watchバンド・ケース専門店のBELTIESってどんなサイト？」でSKU規模・運営会社を確認）／Apple公式コミュニティのバンドサイズ交換相談スレッド複数、および専門店各社のサイズ選びガイド（YUTORI、ボナベンチュラ等）でサイズ不安がカテゴリ共通の課題であることを確認（2026年7月時点のWeb調査）。</div>
+  </div>
+</section>
+
+<!-- 03 市場機会 -->
+<section class="plan-section" id="market">
+  <div class="plan-wrap wide">
+    <div class="chapter-tag"><div class="chapter-num">03</div><div class="chapter-eyebrow">Market Opportunity</div></div>
+    <div class="chapter-title">大きな市場の中の、小さく確実なシェアを取りにいく。</div>
+    <div class="chapter-lede">Apple Watchバンド単体の公式統計は非公開のため、公開データを基にした複数仮定による試算値です。</div>
+    <div class="chapter-body">
+      <div class="tsm-wrap">
+        <div class="tsm-circles">
+          <div class="tsm-ring tsm-tam"><div class="tsm-tag">TAM</div></div>
+          <div class="tsm-ring tsm-sam"><div class="tsm-tag">SAM</div></div>
+          <div class="tsm-ring tsm-som"><div class="tsm-tag">SOM</div><div class="tsm-value">¥29,297,578</div></div>
+        </div>
+        <div class="tsm-legend">
+          <div class="tsm-legend-item">
+            <div class="tsm-legend-dot" style="background:#FAF9F6; border:1px solid var(--hair);"></div>
+            <div><div class="tsm-legend-label">TAM｜国内Apple Watch周辺機器市場　約172億円</div><div class="tsm-legend-def">Apple Watch国内年間販売台数×年間購入本数1.5本×平均単価¥5,500で試算</div></div>
+          </div>
+          <div class="tsm-legend-item">
+            <div class="tsm-legend-dot" style="background:var(--offwhite); border:1px solid var(--hair);"></div>
+            <div><div class="tsm-legend-label">SAM｜対象年代・価格帯セグメント　約77.5億円</div><div class="tsm-legend-def">TAMのうち20〜30代・¥1,900〜15,000の価格帯（構成比45%）</div></div>
+          </div>
+          <div class="tsm-legend-item">
+            <div class="tsm-legend-dot" style="background:var(--charcoal);"></div>
+            <div><div class="tsm-legend-label">SOM｜初年度・自社ECの現実的な着地　¥29,297,578</div><div class="tsm-legend-def">事業計画1期目合計＝年間受注3,447件×AOV¥8,500。SAMの0.38%に相当</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="plan-card" style="margin-top:30px;">
+        <div class="plan-kicker">なぜこの数値を実現できるのか</div>
+        <div class="plan-grid-2" style="gap:12px 30px; margin-top:6px;">
+          <div class="reason-item"><span class="rd">―</span><span>年間アクセス数260,882（月間3,125件→51,429件へ拡大）に対し、CVRを0.30%→1.60%へ段階改善（コンテンツ蓄積・UGC・CRO施策）</span></div>
+          <div class="reason-item"><span class="rd">―</span><span>年間広告費¥10,050,000。CPAは¥26,667（立上げ初月）→¥2,188（12月）へ低下し、年間ブレンドCPA¥2,916</span></div>
+          <div class="reason-item"><span class="rd">―</span><span>AOV¥8,500は一体型ケースを含む商品設計で担保</span></div>
+          <div class="reason-item"><span class="rd">―</span><span>隣接カテゴリでは年商¥40〜50億円規模の世界観訴求型プレーヤーが既に存在（トリニティ株式会社／BONAVENTURA Japan）。初年度目標はその0.1%にも満たない規模感で、過度に楽観的な想定ではない</span></div>
+        </div>
+      </div>
+      <div class="source-note">出所：MM総研調べ（国内スマートウォッチ販売台数359.9万台・2025年度・前年度比+4.7%、Appleは2015年度の統計開始以来11年連続シェア1位）／繊研新聞オンライン（2024年11月、BONAVENTURA Japan年商約50億円）／ProFutureマーケトランク（トリニティ株式会社2023年度決算、売上高約40億円）／Brand Hatch「TICKA｜Apple Watch周辺ブランド 事業計画」（2026年2月）</div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 ターゲット -->
+<section class="plan-section tint" id="target">
+  <div class="plan-wrap">
+    <div class="chapter-tag"><div class="chapter-num">04</div><div class="chapter-eyebrow">Target &amp; Persona</div></div>
+    <div class="chapter-title">性別を問わず20〜30代。シーンで使い分けたい人と、実例で安心したい人。</div>
+    <div class="chapter-lede">2名のペルソナを軸に、コンテンツとコミュニケーション設計を組み立てます。</div>
+    <div class="chapter-body plan-grid-2">
+      <div class="plan-card">
+        <div class="persona-name">佐藤 朝陽（27）</div>
+        <div class="persona-tag">IT企業 プロダクトマネージャー／独身・目黒区在住</div>
+        <div class="persona-row"><b>1日の過ごし方：</b>平日は早めに出社し打ち合わせ中心、週末はランニングとカフェ巡り</div>
+        <div class="persona-row"><b>ファッション・購買傾向：</b>ユニクロ＋機能性のある小物を好み、悪目立ちしないミニマルなデザインを選ぶ</div>
+        <div class="pain-box">通勤用とランニング用でバンドを替えたいが、選ぶのが面倒。高価格帯のバンドには気が引ける。</div>
+      </div>
+      <div class="plan-card">
+        <div class="persona-name">中村 美咲（31）</div>
+        <div class="persona-tag">広告代理店 営業／既婚・子1人・川崎市在住</div>
+        <div class="persona-row"><b>1日の過ごし方：</b>朝は保育園の送り、日中は営業、夜は家族時間を大切にする</div>
+        <div class="persona-row"><b>ファッション・購買傾向：</b>プチプラ〜ミドルプライスをSNSでチェックし、レビューや実例を重視して選ぶ</div>
+        <div class="pain-box">サイズが合うか不安で通販でのバンド購入をためらう。同年代の実例を見て安心して選びたい。</div>
+      </div>
+    </div>
+    <div class="plan-card" style="margin-top:26px;">
+      <div class="plan-kicker">2ペルソナに共通する示唆</div>
+      <div class="plan-grid-2">
+        <div style="font-size:12.5px; line-height:1.7;"><b style="color:var(--charcoal);">シーン別の複数本持ち提案：</b>通勤・ランニング・子育てなど生活シーンごとに「替える理由」を提示し、1本で迷わせず、複数本の使い分けを自然に促す</div>
+        <div style="font-size:12.5px; line-height:1.7;"><b style="color:var(--charcoal);">サイズ不安の解消：</b>UGC・レビューで「自分と似た体型・年代の選び方」を可視化し、詳細なサイズガイド・実寸コンテンツで購入前に確信を持てるようにする</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 ブランドコンセプト -->
+<section class="plan-section" id="concept">
+  <div class="plan-wrap">
+    <div class="chapter-tag"><div class="chapter-num">05</div><div class="chapter-eyebrow">Brand Concept</div></div>
+    <div class="chapter-title">「あなたの時間は、あなたが決める。」がすべての施策・クリエイティブの基盤になる。</div>
+    <div class="chapter-lede">ブランドの"芯"を1枚で説明します。</div>
+    <div class="chapter-body plan-grid-2">
+      <div>
+        <div class="plan-kicker">メインコピー</div>
+        <div class="gothic" style="font-size:23px; color:var(--charcoal);">「あなたの時間は、あなたが決める。」</div>
+        <div class="plan-kicker" style="margin-top:20px;">サブコピー</div>
+        <div style="font-size:12.5px;">選ぶ迷いを、心地よい日常に変える、Apple Watchバンド。</div>
+        <div class="plan-kicker" style="margin-top:20px;">コンセプト文</div>
+        <div style="font-size:12.5px; line-height:1.7;">予定に追われる時間から、自分のペースで進める時間へ。忙しい日も、ゆっくりしたい日も、時間の流れを決めるのは自分自身。色で、サイズで、素材で、シーンで——選び方も自分で決められることで、その日らしい時間の過ごし方に寄り添うバンドを届ける。</div>
+        <div class="plan-kicker" style="margin-top:20px;">カラーパレット</div>
+        <div class="circle-row">
+          <div class="circle-swatch"><div class="dot" style="background:#3B3733;"></div><div class="feel">落ち着き</div><div class="hex">#3B3733</div></div>
+          <div class="circle-swatch"><div class="dot" style="background:#71828E;"></div><div class="feel">誠実</div><div class="hex">#71828E</div></div>
+          <div class="circle-swatch"><div class="dot" style="background:#F3F1EC; border:1px solid #ddd;"></div><div class="feel">余白</div><div class="hex">#F3F1EC</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="plan-kicker">ブランドの価値軸</div>
+        <div class="plan-grid-2" style="gap:14px;">
+          <div class="value-card"><div class="value-num">01</div><div class="value-title">選び方まで自分で決める自由</div><div class="value-desc">色・サイズ・素材・シーン、どの軸から選んでもいい複数本持ちの提案</div></div>
+          <div class="value-card"><div class="value-num">02</div><div class="value-title">実例に基づく安心感</div><div class="value-desc">UGC・顧客インタビューで「自分と似た人の選び方」を可視化</div></div>
+          <div class="value-card"><div class="value-num">03</div><div class="value-title">選ぶ前に確信できる設計</div><div class="value-desc">実寸ガイド・UGCで購入前にサイズ不安を解消</div></div>
+          <div class="value-card"><div class="value-num">04</div><div class="value-title">主張しすぎない色彩哲学</div><div class="value-desc">ウォームチャコール×オフホワイト×ダスティブルーの落ち着いた配色</div></div>
+        </div>
+        <div class="plan-card" style="margin-top:14px;">
+          <div class="plan-kicker">ブランドボイス（トーン&amp;マナー）</div>
+          <div style="font-size:12.5px; line-height:1.75;">
+            <b style="color:var(--charcoal);">断定しすぎない：</b>「正解はひとつ」ではなく選択肢を提示する語り口<br>
+            <b style="color:var(--charcoal);">押しつけない：</b>UGCと実例ベースで、押し売りではなく共感を軸に語る<br>
+            <b style="color:var(--charcoal);">実例に基づく：</b>抽象的な世界観訴求だけでなく、具体的な着用シーンで語る
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="line-showcase">
+      <div class="plan-card">
+        <div class="plan-kicker">「ブランド内のブランド」で差別化する — 7つのサブブランド</div>
+        <div style="font-size:12.5px; line-height:1.75; margin-top:8px;">競合の大手モール「ベルティーズ」は6,000点超のSKUを抱え、選択肢の広さでは既に圧倒的優位にある。同じ土俵で点数を競っても勝ち目は薄い。そこでこのブランドは、色・サイズ・素材・シーンという「軸」での選び方に加え、性別・素材・スタイルという切り口で束ねた、名前付きの7つの「サブブランド」を持たせる。オフィスの日も、汗をかく日も、休日も——同じ一人の生活の中にも、似合う一本が変わる複数のシーンがある。サブブランドは「あなたはこのタイプ」と一つに絞るためのものではなく、シーンごとに似合う一本に名前をつけ、使い分ける・持ち替えることを前提にした構造。ベルティーズが選択肢の量で勝っているなら、私たちはシーンごとに似合う一本を持てる複数本持ちの豊かさを、選ぶ楽しさとブランディングの想像しやすさで見せて勝ちにいく。</div>
+        <div class="line-mini-grid">
+          <div class="line-mini-card lm-axis">
+            <div class="line-mini-no">01</div>
+            <div class="line-mini-en">AXIS</div>
+            <div class="line-mini-jp">背筋が伸びる日に、迷いなく決まる一本を。</div>
+            <div class="line-mini-tag">Unisex ・ Integrated Case</div>
+          </div>
+          <div class="line-mini-card lm-forge">
+            <div class="line-mini-no">02</div>
+            <div class="line-mini-en">FORGE</div>
+            <div class="line-mini-jp">無骨に、でも品よく。手元を引き締める一本を。</div>
+            <div class="line-mini-tag">Men ・ Stainless</div>
+          </div>
+          <div class="line-mini-card lm-trek">
+            <div class="line-mini-no">03</div>
+            <div class="line-mini-en">TREK</div>
+            <div class="line-mini-jp">気負わず出かける日に、頼れる一本を。</div>
+            <div class="line-mini-tag">Men ・ Nylon</div>
+          </div>
+          <div class="line-mini-card lm-dash">
+            <div class="line-mini-no">04</div>
+            <div class="line-mini-en">DASH</div>
+            <div class="line-mini-jp">汗をかく時間も、身軽に動ける一本を。</div>
+            <div class="line-mini-tag">Unisex ・ Sports</div>
+          </div>
+          <div class="line-mini-card lm-mist" style="grid-column:span 2;">
+            <div class="line-mini-no">05</div>
+            <div class="line-mini-en">MIST</div>
+            <div class="line-mini-jp">肌にやさしく、一日中つけていたい一本を。</div>
+            <div class="line-mini-tag">Women ・ Nylon</div>
+          </div>
+          <div class="line-mini-card lm-bloom">
+            <div class="line-mini-no">06</div>
+            <div class="line-mini-en">BLOOM</div>
+            <div class="line-mini-jp">オンとオフの境目に、ちょうどいい一本を。</div>
+            <div class="line-mini-tag">Women ・ Office Casual</div>
+          </div>
+          <div class="line-mini-card lm-muse">
+            <div class="line-mini-no">07</div>
+            <div class="line-mini-en">MUSE</div>
+            <div class="line-mini-jp">休日の自分に、少し特別な一本を。</div>
+            <div class="line-mini-tag">Women ・ Weekend</div>
+          </div>
+        </div>
+        <div style="font-size:11px; color:var(--dusty-deep); margin-top:12px; line-height:1.6;">各サブブランドは「あなたの時間は、あなたが決める。」を体現する、性別・素材・スタイルの切り口の名称。中身は色・サイズを横断して構成し、EC上では08章のコレクション導線に実装済み（BY LINE）。※上記はトンマナ検証用の仮のグラデーション配色です。本番はAI画像生成/実写で作り直し、見栄えとトンマナを統一する（08章参照）。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 ポジショニング -->
+<section class="plan-section" id="positioning">
+  <div class="plan-wrap wide">
+    <div class="chapter-tag"><div class="chapter-num">06</div><div class="chapter-eyebrow">Positioning</div></div>
+    <div class="chapter-title">「手頃な価格×強い世界観」は空白地帯。隣接カテゴリでは年商40〜50億円規模まで伸びている。</div>
+    <div class="chapter-lede">価格帯は既存の専門モールと同水準に留めつつ、世界観・ストーリー性で空白地帯を狙うポジションです。</div>
+    <div class="chapter-body plan-grid-2" style="align-items:start;">
+      <div class="map-box">
+        <div class="map-axis-label" style="top:8px; left:50%; transform:translateX(-50%);">高価格</div>
+        <div class="map-axis-label" style="bottom:8px; left:50%; transform:translateX(-50%);">低価格</div>
+        <div class="map-axis-label" style="left:10px; top:50%; transform:translateY(-50%);">機能・比較重視</div>
+        <div class="map-axis-label" style="right:10px; top:50%; transform:translateY(-50%); text-align:right;">世界観重視</div>
+        <div class="map-dot" style="left:15%; top:92%;"></div><div class="map-label" style="left:15%; top:92%;">11Straps</div>
+        <div class="map-dot" style="left:20%; top:85%;"></div><div class="map-label" style="left:20%; top:85%;">Simplism</div>
+        <div class="map-dot" style="left:30%; top:72%;"></div><div class="map-label" style="left:30%; top:72%;">BELTIES</div>
+        <div class="map-dot" style="left:45%; top:78%;"></div><div class="map-label" style="left:45%; top:78%;">CasetyBox</div>
+        <div class="map-dot" style="left:50%; top:60%;"></div><div class="map-label" style="left:50%; top:60%;">UNiCASE</div>
+        <div class="map-dot" style="left:55%; top:55%;"></div><div class="map-label" style="left:55%; top:55%;">SLG Design</div>
+        <div class="map-dot" style="left:70%; top:28%;"></div><div class="map-label" style="left:70%; top:28%;">EPONAS</div>
+        <div class="map-dot" style="left:80%; top:22%;"></div><div class="map-label" style="left:80%; top:22%;">土屋鞄製造所</div>
+        <div class="map-dot" style="left:78%; top:15%;"></div><div class="map-label" style="left:78%; top:15%;">BONAVENTURA</div>
+        <div class="map-dot" style="left:85%; top:12%;"></div><div class="map-label" style="left:85%; top:12%;">objcts.io</div>
+        <div class="map-dot self" style="left:72%; top:70%;"></div><div class="map-label self" style="left:72%; top:70%;">TICKA</div>
+      </div>
+      <div>
+        <div class="plan-kicker">競合はどのくらい売れているのか</div>
+        <table class="plan-table">
+          <tr><th>プレーヤー</th><th>売上規模</th><th>根拠</th></tr>
+          <tr><td>BONAVENTURA Japan</td><td>約¥50億／年</td><td>繊研新聞インタビュー（2024年11月）</td></tr>
+          <tr><td>トリニティ株式会社<br><span class="small">（Simplism運営）</span></td><td>約¥40億／年</td><td>ProFutureマーケトランク（2023年度決算）</td></tr>
+          <tr><td>BELTIES</td><td>非公開</td><td>自称「国内最大級」・6,000点超SKU（要一次資料確認）</td></tr>
+          <tr><td>EPONAS</td><td>Makuake調達¥103万</td><td>クラウドファンディング実績（参考値・小規模）</td></tr>
+        </table>
+        <div style="font-size:11.5px; line-height:1.7; margin-top:14px; color:var(--text);">Apple Watch周辺機器単体で開示された競合売上高は見つからないが、世界観訴求で勝負する隣接カテゴリ（レザー小物・スマホアクセサリー）では年商40〜50億円規模のプレーヤーが実在する。BELTIESが非公開ながら6,000点超のSKUを抱えるモールとして存続していること自体が、このカテゴリで独立事業が成立する需要の証左であり、初年度目標¥2,930万円はその規模の1%にも満たない現実的な着地点である。</div>
+      </div>
+    </div>
+    <div class="plan-card" style="margin-top:24px;">
+      <div class="plan-kicker">対BELTIES：選択肢の量ではなく、ブランディングの想像しやすさで勝つ</div>
+      <div style="font-size:12.5px; line-height:1.75; margin-top:8px;">BELTIESは6,000点超のSKUを抱える国内最大級のモールで、「選べる幅」では既にこのカテゴリの勝者に近い。同じ土俵で品揃えを競っても資本力・在庫力の差で分が悪い。そこでこのブランドは、色・サイズ・素材・シーンという選び方の軸を残しつつ、性別・素材・スタイルという切り口で束ねた名前付きの「サブブランド」（例：AXIS／FORGE／TREK／DASH／MIST／BLOOM／MUSE、詳細は05章）を持たせる。一人のお客様が「このサブブランドの人」と一つに決まるのではなく、オフィスの日も、汗をかく日も、休日も、同じ一人の生活の中にある複数のシーン・複数の顔として、サブブランドを持ち替えてもらう発想。SNSでも「どのサブブランドを持っている（複数）」という語りやすい単位になり、複数本持ちが自然に促される——選択肢の量ではなく、使用感・ブランディングの想像しやすさで差別化する設計。</div>
+    </div>
+    <div class="source-note">出所：繊研新聞オンライン（2024年11月）／ProFutureマーケトランク（2023年度決算）／Makuake「EPONAS」プロジェクトページ／Brand Hatch 競合調査（2026年2月）</div>
+  </div>
+</section>
+
+<!-- 07 商品構成・価格戦略 -->
+<section class="plan-section tint" id="product">
+  <div class="plan-wrap">
+    <div class="chapter-tag"><div class="chapter-num">07</div><div class="chapter-eyebrow">Product &amp; Pricing</div></div>
+    <div class="chapter-title">多SKU×送料無料ライン¥8,000の設計で、低単価のまま目標AOV¥8,500へ引き上げる。</div>
+    <div class="chapter-lede">BELTIES同様の多SKU型ショップを土台に、ドンキホーテ型の「ついで買い」導線でセット購入を誘発します。</div>
+    <div class="chapter-body plan-grid-2">
+      <div class="plan-card">
+        <div class="plan-kicker">商品構成（拡張後・9カテゴリ）</div>
+        <table class="plan-table">
+          <tr><th>カテゴリ</th><th>価格帯</th><th>展開数</th></tr>
+          <tr><td>バンド（レザー調）</td><td>¥2,480〜3,980</td><td>5カラー</td></tr>
+          <tr><td>バンド（メタルチェーン風）</td><td>¥3,480〜4,980</td><td>4カラー</td></tr>
+          <tr><td>バンド（マグネティックループ）</td><td>¥2,980〜3,980</td><td>5カラー</td></tr>
+          <tr><td>バンド（チタン一体型）</td><td>¥5,980〜7,980</td><td>3カラー</td></tr>
+          <tr><td style="color:var(--charcoal); font-weight:700;">一体型ケース【新規シグネチャー】</td><td style="color:var(--charcoal); font-weight:700;">¥14,800〜15,800</td><td>3カラー</td></tr>
+          <tr><td>保護フィルム／強化ガラス</td><td>¥980〜1,480</td><td>2種</td></tr>
+          <tr><td>急速充電器（MFi/Qi対応）</td><td>¥2,980〜3,980</td><td>2種</td></tr>
+          <tr><td>iPhoneケース（クロスセル）</td><td>¥2,480〜3,980</td><td>4カラー</td></tr>
+          <tr><td>ギフトラッピング</td><td>¥500</td><td>―</td></tr>
+        </table>
+      </div>
+      <div class="plan-card">
+        <div class="plan-kicker">送料無料ライン設計（ドンキホーテ効果）</div>
+        <div style="font-size:12.5px; line-height:1.7;">送料無料ラインを¥8,000に設定。バンド＋保護フィルム＋充電器のような「買う予定でなかった小物」を、カート画面・商品詳細で無料ラインまでの差額とともに提示し、ついで買いを誘発する。</div>
+        <table class="plan-table" style="margin-top:16px;">
+          <tr><td>目標AOV</td><td style="font-weight:700; color:var(--charcoal);">¥8,500（事業計画準拠）</td></tr>
+          <tr><td>原価率</td><td>40.00%（事業計画準拠）</td></tr>
+          <tr><td>粗利率</td><td>60.00%</td></tr>
+          <tr><td>送料比率</td><td>9.65%</td></tr>
+        </table>
+        <div class="small" style="margin-top:14px; line-height:1.7;">原価率40%での仕入れが可能かは、実際の仕入れ商品原価と競合価格に応じて変動するため、リサーチ結果に基づくサプライヤー選定と価格再検証が今後の必須アクションです。</div>
+      </div>
+    </div>
+    <div class="plan-card" style="margin-top:24px;">
+      <div class="plan-kicker">セット買いを促す施策 — 値引きではなく「サブブランドの完成」を理由にする</div>
+      <div class="plan-grid-2" style="gap:14px; margin-top:6px;">
+        <div class="value-card">
+          <div class="value-title" style="margin-top:0;">「このサブブランドを完成させる」提案</div>
+          <div class="value-desc">PDP（商品詳細）とカートで、閲覧中の商品と同じサブブランド（例：AXIS）の一体型ケースやクロスセル商材を「合わせるとコーデが完成します」という文脈で提示する。値引きではなく世界観の完成を併せ買いの理由にする。</div>
+        </div>
+        <div class="value-card">
+          <div class="value-title" style="margin-top:0;">複数本持ち割引（2本目以降10〜15%オフ）</div>
+          <div class="value-desc">通勤用・週末用のように用途で使い分けたい人向けに、2本目以降のバンド購入に10〜15%の割引を適用。「シーンで替えたいが選ぶのが面倒」というペルソナの悩み（04章）に直接刺さる設計で、複数本持ちを前提にしたサブブランド戦略（05章）とも一貫する。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 ビジュアル・EC -->
+<section class="plan-section" id="visual">
+  <div class="plan-wrap">
+    <div class="chapter-tag"><div class="chapter-num">08</div><div class="chapter-eyebrow">Visual &amp; EC Identity</div></div>
+    <div class="chapter-title">丸型の白抜き商品写真と、選び方もあなたが決めるコレクションでサイトを構成する。</div>
+    <div class="chapter-lede">世界観・ECサイトの構成方針です。実際のサイトモックは、このサイト自体としてすでに実装しています。</div>
+    <div class="chapter-body">
+      <div class="plan-grid-2" style="align-items:stretch;">
+        <div class="plan-card">
+          <div class="plan-kicker">Brand System</div>
+          <div class="circle-row" style="gap:20px;">
+            <div class="circle-swatch" style="width:76px;"><div class="dot" style="width:38px;height:38px;background:#3B3733;"></div><div class="hex">#3B3733</div></div>
+            <div class="circle-swatch" style="width:76px;"><div class="dot" style="width:38px;height:38px;background:#71828E;"></div><div class="hex">#71828E</div></div>
+            <div class="circle-swatch" style="width:76px;"><div class="dot" style="width:38px;height:38px;background:#F3F1EC;border:1px solid #ddd;"></div><div class="hex">#F3F1EC</div></div>
+          </div>
+          <div class="plan-kicker" style="margin-top:20px;">Typography</div>
+          <div style="display:flex; gap:20px; align-items:baseline;">
+            <div><span class="gothic" style="font-size:22px;">Aa あ</span><div class="small">見出し・本文：Zen Kaku Gothic New</div></div>
+            <div><span class="latin" style="font-size:20px;">Aa</span><div class="small">英字ロゴ：Futura</div></div>
+          </div>
+        </div>
+        <div class="visual-cta">
+          <img src="assets/watch-cover.png" alt="">
+          <div>
+            <div class="plan-kicker">実装済みモック</div>
+            <div style="font-size:12.5px; line-height:1.7;">丸型白抜きの商品写真ランキング・サイズ別カテゴリに加え、色・サイズ・素材で選ぶ導線と、名前付きの「サブブランド」（AXIS等、05章参照）で選ぶ導線を、実際のトップページとして構成済みです。</div>
+            <a class="go" href="index.html">SEE THE SITE →</a>
+          </div>
+        </div>
+      </div>
+      <div class="plan-card" style="margin-top:24px;">
+        <div class="plan-kicker">EC SITE UX FLOW</div>
+        <div class="ux-flow-item"><div class="ux-flow-num">1</div><div class="ux-flow-text">世界観訴求ファーストビュー <span class="pill">HOME</span></div></div>
+        <div class="ux-flow-item"><div class="ux-flow-num">2</div><div class="ux-flow-text">「選び方もあなたが決める」コレクション別ナビ（素材／サブブランド） <span class="pill">LEATHER</span> <span class="pill">SILICONE</span> <span class="pill">STAINLESS</span> <span class="pill">AXIS</span> <span class="pill">FORGE</span> <span class="pill">TREK</span> <span class="pill">DASH</span> <span class="pill">MIST</span> <span class="pill">BLOOM</span> <span class="pill">MUSE</span></div></div>
+        <div class="ux-flow-item"><div class="ux-flow-num">3</div><div class="ux-flow-text">丸型白抜き商品写真のランキング一覧（サイズ別） <span class="pill">PLP</span></div></div>
+        <div class="ux-flow-item"><div class="ux-flow-num">4</div><div class="ux-flow-text">商品詳細＋UGCレビュー、同じサブブランドを完成させる併せ買い提案、送料無料ラインの明示 <span class="pill">PDP</span></div></div>
+        <div class="ux-flow-item"><div class="ux-flow-num">5</div><div class="ux-flow-text">カート（無料ラインまでのおすすめ表示・2本目以降割引の案内）→購入完了→LINE登録誘導 <span class="pill">CVR</span></div></div>
+      </div>
+      <div class="plan-card" style="margin-top:24px;">
+        <div class="plan-kicker">画像制作方針：サブブランドのビジュアルはAIで作り直し、世界観の統一と見栄えを両立する</div>
+        <div style="font-size:12.5px; line-height:1.75; margin-top:8px;">本モックのBY LINEカードは配色・トンマナ検証用の仮のグラデーションです。本番では各サブブランドのイメージをAI画像生成で作り直す。サブブランドごとに色調・光の入り方・質感を統一プロンプトで管理することで、撮影コスト・スケジュールに左右されずに見栄えの良い状態を保ちながら、サブブランド追加時も同じトンマナで素早く量産できる。</div>
+        <div class="plan-grid-2" style="gap:14px; margin-top:14px;">
+          <div class="value-card"><div class="value-title" style="margin-top:0;">著作権リスクの解消</div><div class="value-desc">他社サイト・ストック写真の流用をなくし、権利的にクリーンな独自素材に置き換える</div></div>
+          <div class="value-card"><div class="value-title" style="margin-top:0;">トンマナの統一</div><div class="value-desc">色調・光・質感をプロンプトで統一し、サブブランド間の見栄えのばらつきをなくす</div></div>
+          <div class="value-card"><div class="value-title" style="margin-top:0;">量産のしやすさ</div><div class="value-desc">撮影クルー・ロケなしでサブブランド追加・差し替えに対応でき、シーズン更新も低コスト</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 チャネル戦略 -->
+<section class="plan-section tint" id="channel">
+  <div class="plan-wrap">
+    <div class="chapter-tag"><div class="chapter-num">09</div><div class="chapter-eyebrow">Channel &amp; Operation</div></div>
+    <div class="chapter-title">初年度は自社ECに集中し、ブランド力と数値実績を作ってから他チャネルへ展開する。</div>
+    <div class="chapter-lede">BELTIES利用者の比較検討行動をそのまま自社ECで受け止めるため、初年度はチャネルを絞り込みます。</div>
+    <div class="chapter-body plan-grid-2">
+      <div class="plan-card">
+        <div class="plan-kicker">チャネル展開</div>
+        <div style="font-size:12.5px;"><b>初年度：</b>自社EC 100%</div>
+        <div style="font-size:12.5px; margin-top:8px;"><b>2年目以降候補：</b></div>
+        <ul class="plan-list">
+          <li>楽天市場／Amazon — 認知拡大・顧客接点の多様化</li>
+          <li>セレクトショップ卸／POP UP — オフライン体験創出</li>
+          <li>TikTok Shop／Instagram Shop — SNS経由の直接販売</li>
+        </ul>
+        <div style="font-size:12.5px; margin-top:8px;"><b>在庫・物流：</b>ドロップシッピングベースで初期リスクを低減</div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-kicker">チャネル戦略のロジック</div>
+        <ul class="plan-list">
+          <li>段階的アプローチ：初期は自社ECに集中し、世界観と収益性を確立</li>
+          <li>データ駆動型展開：売れ筋商品・訴求内容をもとに次チャネル展開</li>
+          <li>在庫リスクの最小化：DSで初期投資を抑制し、段階的に在庫確保へ移行</li>
+        </ul>
+        <div class="plan-kicker" style="margin-top:14px;">オペレーション方針</div>
+        <ul class="plan-list">
+          <li>受注〜配送フロー：ドロップシッピング前提でシンプルに設計</li>
+          <li>カスタマーサポート：サイズ選びの問い合わせ対応も兼務</li>
+          <li>物流パートナー：将来的な内製化可能性も含めて検討</li>
+        </ul>
+      </div>
+    </div>
+    <div class="plan-grid-3" style="margin-top:24px;">
+      <div class="milestone-card"><div class="milestone-period">フェーズ1（初年度）</div><div style="font-size:12.5px; line-height:1.7;">自社EC 100%。世界観・オペレーション・接客コンテンツ運用を自社で確立</div></div>
+      <div class="milestone-card"><div class="milestone-period">フェーズ2（2年目）</div><div style="font-size:12.5px; line-height:1.7;">楽天市場／Amazonを追加し、認知拡大と顧客接点を多様化</div></div>
+      <div class="milestone-card"><div class="milestone-period">フェーズ3（3年目〜）</div><div style="font-size:12.5px; line-height:1.7;">TikTok Shop・POP UPなどオフライン／SNS販売へ拡張</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 マーケティング・ローンチ -->
+<section class="plan-section" id="marketing">
+  <div class="plan-wrap">
+    <div class="chapter-tag"><div class="chapter-num">10</div><div class="chapter-eyebrow">Marketing &amp; Launch</div></div>
+    <div class="chapter-title">広告費は先行投資。運用を重ねるほど効率化していく仕組み。</div>
+    <div class="chapter-lede">事業計画の月次KPIに基づく、ローンチ〜1年間の「戦い方」のイメージです。</div>
+    <div class="chapter-body plan-grid-2">
+      <div>
+        <div class="plan-grid-3" style="gap:10px;">
+          <div class="plan-card" style="padding:18px;"><div class="small" style="font-weight:700; color:var(--charcoal); font-size:12px;">①ティザー〜立上げ期（1〜3ヶ月目）</div><div style="font-size:11px; margin-top:8px; line-height:1.6;">月商¥8万→19万。SNS先行立ち上げ、UGC素材の先行収集、CPA¥26,667→¥10,909の高コスト期</div></div>
+          <div class="plan-card" style="padding:18px;"><div class="small" style="font-weight:700; color:var(--charcoal); font-size:12px;">②検証〜黒字転換期（4〜7ヶ月目）</div><div style="font-size:11px; margin-top:8px; line-height:1.6;">月商¥42万→179万。広告テスト・価格テスト、7ヶ月目に単月利益（運用費前）が黒字転換</div></div>
+          <div class="plan-card" style="padding:18px;"><div class="small" style="font-weight:700; color:var(--charcoal); font-size:12px;">③スケール期（8〜12ヶ月目）</div><div style="font-size:11px; margin-top:8px; line-height:1.6;">月商¥257万→699万。8ヶ月目に最終利益ベースで黒字化、広告予算を拡大しつつCPAは¥2,188まで低下</div></div>
+        </div>
+        <div class="plan-kicker" style="margin-top:20px;">チャネル役割</div>
+        <div style="font-size:12px; line-height:1.75;">
+          <b>Instagram：</b>世界観構築・ビジュアルストーリー／<b>TikTok：</b>使用感レビュー・UGC収集／<b>X：</b>商品情報・キャンペーン告知／<b>Meta広告：</b>集客・認知拡大の主軸／<b>LINE：</b>LTV向上・既存顧客接点
+        </div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-kicker">年間KPI（事業計画1期目・ブレンド値）</div>
+        <table class="plan-table">
+          <tr><th>指標</th><th>1ヶ月目</th><th>12ヶ月目</th><th>年間ブレンド</th></tr>
+          <tr><td>CVR</td><td>0.30%</td><td>1.60%</td><td>1.32%</td></tr>
+          <tr><td>CPC（アクセス単価）</td><td>¥80</td><td>¥35</td><td>¥38.5</td></tr>
+          <tr><td>CPA</td><td>¥26,667</td><td>¥2,188</td><td>¥2,916</td></tr>
+          <tr><td>AOV</td><td>¥8,500</td><td>¥8,500</td><td>¥8,500</td></tr>
+          <tr><td>ROAS</td><td>31.9%</td><td>388.6%</td><td>291.5%</td></tr>
+        </table>
+        <div class="small" style="margin-top:12px;">立上げ期は低アクセス・高CPAが前提。コンテンツ蓄積とCRO改善により月次で効率化する設計。</div>
+      </div>
+    </div>
+    <div class="source-note">出所：Brand Hatch「TICKA｜Apple Watch周辺ブランド 事業計画」（2026年2月）</div>
+  </div>
+</section>
+
+<!-- 11 ロードマップ -->
+<section class="plan-section tint" id="roadmap">
+  <div class="plan-wrap wide">
+    <div class="chapter-tag"><div class="chapter-num">11</div><div class="chapter-eyebrow">Roadmap &amp; KPI</div></div>
+    <div class="chapter-title">ローンチから7ヶ月目に運用利益、8ヶ月目に最終利益ベースで単月黒字化する。</div>
+    <div class="chapter-lede">1年間の成長イメージとマイルストーン（ローンチ月を1ヶ月目とした経過月数）。数値は事業計画の月次実績前提です。</div>
+    <div class="chapter-body">
+      <div class="plan-grid-3">
+        <div class="milestone-card"><div class="milestone-period">1〜3ヶ月目</div><div style="font-size:12px; line-height:1.7;">・ブランドローンチ<br>・月商¥8万→19万<br>・受注9件→23件<br>・クリエイティブ検証</div></div>
+        <div class="milestone-card"><div class="milestone-period">4〜7ヶ月目</div><div style="font-size:12px; line-height:1.7;">・月商¥42万→179万<br>・広告予算を段階拡大<br>・7ヶ月目：単月利益（運用費前）黒字転換（¥36,425）</div></div>
+        <div class="milestone-card"><div class="milestone-period">8〜12ヶ月目</div><div style="font-size:12px; line-height:1.7;">・8ヶ月目：最終利益ベースで黒字化（¥6,051）<br>・月商¥257万→699万<br>・12ヶ月目：最終利益率17.5%</div></div>
+      </div>
+      <div class="plan-card" style="margin-top:22px;">
+        <div class="plan-kicker">年間KPI推移（万円・事業計画ベース）</div>
+        <svg viewBox="0 0 860 290" width="100%" height="280" style="margin-top:6px;">
+          <line x1="40" y1="260" x2="820" y2="260" stroke="#DEDAD1" stroke-width="1"/>
+          <line x1="40" y1="212" x2="820" y2="212" stroke="#EFEDE8" stroke-width="1"/>
+          <line x1="40" y1="164" x2="820" y2="164" stroke="#EFEDE8" stroke-width="1"/>
+          <line x1="40" y1="116" x2="820" y2="116" stroke="#EFEDE8" stroke-width="1"/>
+          <line x1="40" y1="68" x2="820" y2="68" stroke="#EFEDE8" stroke-width="1"/>
+          <line x1="40" y1="20" x2="820" y2="20" stroke="#EFEDE8" stroke-width="1"/>
+          <text x="10" y="264" font-size="10" fill="#4F5C63">0</text>
+          <text x="4" y="216" font-size="10" fill="#4F5C63">150</text>
+          <text x="4" y="168" font-size="10" fill="#4F5C63">300</text>
+          <text x="4" y="120" font-size="10" fill="#4F5C63">450</text>
+          <text x="4" y="72" font-size="10" fill="#4F5C63">600</text>
+          <text x="4" y="24" font-size="10" fill="#4F5C63">750</text>
+          <polyline points="40,257.44 110.9,255.52 181.8,253.92 252.7,246.56 323.6,235.68 394.5,220.96 465.5,202.72 536.4,177.76 607.3,137.44 678.2,96.80 749.1,60.96 820,36.32" fill="none" stroke="#3B3733" stroke-width="2.5"/>
+          <polyline points="40,258.40 110.9,257.44 181.8,256.48 252.7,252.00 323.6,245.60 394.5,236.64 465.5,225.76 536.4,210.72 607.3,186.40 678.2,162.08 749.1,140.64 820,125.92" fill="none" stroke="#71828E" stroke-width="2.5"/>
+          <polyline points="40,252.00 110.9,252.00 181.8,252.00 252.7,248.80 323.6,244.00 394.5,239.20 465.5,234.40 536.4,228.00 607.3,221.60 678.2,215.20 749.1,208.80 820,202.40" fill="none" stroke="#9D9B99" stroke-width="2.5"/>
+          <circle cx="465.5" cy="202.72" r="3.5" fill="#3B3733"/>
+          <text x="425" y="192" font-size="9" fill="#3B3733">7ヶ月目：運用利益 黒字転換</text>
+          <circle cx="536.4" cy="177.76" r="3.5" fill="#3B3733"/>
+          <text x="538" y="170" font-size="9" fill="#3B3733">8ヶ月目：最終利益 黒字化</text>
+          <text x="30" y="278" font-size="10" fill="#4F5C63">1ヶ月目</text>
+          <text x="168" y="278" font-size="10" fill="#4F5C63">3ヶ月目</text>
+          <text x="310" y="278" font-size="10" fill="#4F5C63">5ヶ月目</text>
+          <text x="452" y="278" font-size="10" fill="#4F5C63">7ヶ月目</text>
+          <text x="594" y="278" font-size="10" fill="#4F5C63">9ヶ月目</text>
+          <text x="730" y="278" font-size="10" fill="#4F5C63">11ヶ月目</text>
+          <text x="788" y="278" font-size="10" fill="#4F5C63">12ヶ月目</text>
+        </svg>
+        <div class="chart-legend">
+          <span><i style="background:#3B3733;"></i>売上</span>
+          <span><i style="background:#71828E;"></i>粗利</span>
+          <span><i style="background:#9D9B99;"></i>広告費</span>
+        </div>
+      </div>
+      <div class="kpi-row" style="margin-top:22px;">
+        <div class="kpi-item"><div class="kpi-num">¥29.3<small>M</small></div><div class="kpi-label">年間売上合計</div></div>
+        <div class="kpi-item"><div class="kpi-num">3,447<small>件</small></div><div class="kpi-label">年間受注件数</div></div>
+        <div class="kpi-item"><div class="kpi-num">8<small>ヶ月目</small></div><div class="kpi-label">単月最終黒字化</div></div>
+        <div class="kpi-item"><div class="kpi-num">3.72<small>%</small></div><div class="kpi-label">年間最終利益率</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 ローンチスケジュール -->
+<section class="plan-section" id="schedule">
+  <div class="plan-wrap wide">
+    <div class="chapter-tag"><div class="chapter-num">12</div><div class="chapter-eyebrow">Launch Schedule</div></div>
+    <div class="chapter-title">キックオフから12週間、47タスクを7フェーズで並走させてローンチする。</div>
+    <div class="chapter-lede">仕込み・供給・売り場・見せ方・集客を並行して進め、最終週に統合テストを挟んでローンチに接続するWBSです。「クライアント」バッジは貴社側の対応が必要なタスクを示します。</div>
+    <div class="chapter-body">
+      <div class="kpi-row">
+        <div class="kpi-item"><div class="kpi-num" style="font-size:20px;">2026-07-01</div><div class="kpi-label">WBS開始日</div></div>
+        <div class="kpi-item"><div class="kpi-num" style="font-size:20px;">2026-09-23</div><div class="kpi-label">ローンチ予定日</div></div>
+        <div class="kpi-item"><div class="kpi-num">12<small>週間</small></div><div class="kpi-label">プロジェクト期間</div></div>
+        <div class="kpi-item"><div class="kpi-num">47<small>件</small></div><div class="kpi-label">タスク数（7フェーズ）</div></div>
+      </div>
+      <div class="gantt-card">
+        <div class="plan-kicker">週次タスク進行（2026年7月1日〜9月23日、12週間）</div>
+        <div class="gantt-axis">
+          <div></div>
+          <div class="gantt-axis-months">
+            <div class="gantt-axis-month">7月　W1–W4</div>
+            <div class="gantt-axis-month">8月　W5–W8</div>
+            <div class="gantt-axis-month">9月　W9–W12</div>
+          </div>
+        </div>
+        <div class="gantt-axis">
+          <div></div>
+          <div class="gantt-axis-weeks">
+            <div class="gantt-week">W1</div>
+            <div class="gantt-week">W2</div>
+            <div class="gantt-week">W3</div>
+            <div class="gantt-week">W4</div>
+            <div class="gantt-week">W5</div>
+            <div class="gantt-week">W6</div>
+            <div class="gantt-week">W7</div>
+            <div class="gantt-week">W8</div>
+            <div class="gantt-week">W9</div>
+            <div class="gantt-week">W10</div>
+            <div class="gantt-week">W11</div>
+            <div class="gantt-week">W12</div>
+          </div>
+        </div>
+        <div class="gantt-body">
+          <div class="gantt-phase">
+            <div class="gantt-phase-header"><span class="gantt-phase-dot p0"></span><span class="gantt-phase-name">P0 仕込み</span><span class="gantt-phase-count">10タスク</span></div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">0-1</span>キックオフMTG<span class="gantt-badge client">クライアント</span></div>
+              <div class="gantt-track"><div class="gantt-bar p0" style="left:0%; width:8.3333%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">0-2</span>クライアント回収パック<span class="gantt-badge client">クライアント</span></div>
+              <div class="gantt-track"><div class="gantt-bar p0" style="left:0%; width:8.3333%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">0-3</span>競合・ベンチ調査</div>
+              <div class="gantt-track"><div class="gantt-bar p0" style="left:0%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">0-4</span>商品選定(候補出し)</div>
+              <div class="gantt-track"><div class="gantt-bar p0" style="left:0%; width:8.3333%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">0-5</span>ネーミング決定<span class="gantt-badge client">クライアント</span></div>
+              <div class="gantt-track"><div class="gantt-bar p0" style="left:0%; width:8.3333%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">0-6</span>ロゴ決定<span class="gantt-badge client">クライアント</span></div>
+              <div class="gantt-track"><div class="gantt-bar p0" style="left:8.3333%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">0-7</span>SKU・原価/価格設計</div>
+              <div class="gantt-track"><div class="gantt-bar p0" style="left:8.3333%; width:8.3333%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">0-8</span>初年度PL設計</div>
+              <div class="gantt-track"><div class="gantt-bar p0" style="left:8.3333%; width:8.3333%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">0-9</span>ドメイン・メール取得</div>
+              <div class="gantt-track"><div class="gantt-bar p0" style="left:0%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">0-10</span>規約・特商法・ポリシー</div>
+              <div class="gantt-track"><div class="gantt-bar p0" style="left:33.3333%; width:8.3333%;"></div></div>
+            </div>
+          </div>
+          <div class="gantt-phase">
+            <div class="gantt-phase-header"><span class="gantt-phase-dot p1"></span><span class="gantt-phase-name">P1 供給（直行便）</span><span class="gantt-phase-count">10タスク</span></div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">1-1</span>直行便アカウント開設</div>
+              <div class="gantt-track"><div class="gantt-bar p1" style="left:0%; width:8.3333%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">1-2</span>初期入金(デポジット)<span class="gantt-badge client">クライアント</span></div>
+              <div class="gantt-track"><div class="gantt-bar p1" style="left:0%; width:8.3333%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">1-3</span>サンプル発注<span class="gantt-badge lead">リードタイム</span></div>
+              <div class="gantt-track"><div class="gantt-bar p1" style="left:0%; width:8.3333%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">1-4</span>サンプル検品・着用テスト</div>
+              <div class="gantt-track"><div class="gantt-bar p1" style="left:16.6667%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">1-5</span>パッケージ設計</div>
+              <div class="gantt-track"><div class="gantt-bar p1" style="left:16.6667%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">1-6</span>パッケージ見積・量産</div>
+              <div class="gantt-track"><div class="gantt-bar p1" style="left:25%; width:50%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">1-7</span>送料確認</div>
+              <div class="gantt-track"><div class="gantt-bar p1" style="left:41.6667%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">1-8</span>Shopify自動連携</div>
+              <div class="gantt-track"><div class="gantt-bar p1" style="left:58.3333%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">1-9</span>商品紐付け・オプション設定</div>
+              <div class="gantt-track"><div class="gantt-bar p1" style="left:58.3333%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">1-10</span>原価・価格本決定</div>
+              <div class="gantt-track"><div class="gantt-bar p1" style="left:66.6667%; width:8.3333%;"></div></div>
+            </div>
+          </div>
+          <div class="gantt-phase">
+            <div class="gantt-phase-header"><span class="gantt-phase-dot p2"></span><span class="gantt-phase-name">P2 売り場（Shopify）</span><span class="gantt-phase-count">7タスク</span></div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">2-1</span>Shopify契約・初期設定</div>
+              <div class="gantt-track"><div class="gantt-bar p2" style="left:8.3333%; width:8.3333%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">2-2</span>決済整備</div>
+              <div class="gantt-track"><div class="gantt-bar p2" style="left:8.3333%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">2-3</span>ドメイン接続</div>
+              <div class="gantt-track"><div class="gantt-bar p2" style="left:41.6667%; width:8.3333%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">2-4</span>テーマ構築</div>
+              <div class="gantt-track"><div class="gantt-bar p2" style="left:41.6667%; width:25%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">2-5</span>商品登録(CSV)</div>
+              <div class="gantt-track"><div class="gantt-bar p2" style="left:58.3333%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">2-6</span>コレクション作成</div>
+              <div class="gantt-track"><div class="gantt-bar p2" style="left:58.3333%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">2-7</span>クーポン/メルマガ/LINE/バッジ</div>
+              <div class="gantt-track"><div class="gantt-bar p2" style="left:66.6667%; width:25%;"></div></div>
+            </div>
+          </div>
+          <div class="gantt-phase">
+            <div class="gantt-phase-header"><span class="gantt-phase-dot p3"></span><span class="gantt-phase-name">P3 見せ方（Higgsfield）</span><span class="gantt-phase-count">6タスク</span></div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">3-1</span>生成環境設定</div>
+              <div class="gantt-track"><div class="gantt-bar p3" style="left:0%; width:8.3333%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">3-2</span>商品単体画像</div>
+              <div class="gantt-track"><div class="gantt-bar p3" style="left:16.6667%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">3-3</span>モデル着用画像</div>
+              <div class="gantt-track"><div class="gantt-bar p3" style="left:25%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">3-4</span>IG投稿クリエ・初期面</div>
+              <div class="gantt-track"><div class="gantt-bar p3" style="left:33.3333%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">3-5</span>Hero/ティザー/広告動画</div>
+              <div class="gantt-track"><div class="gantt-bar p3" style="left:33.3333%; width:25%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">3-6</span>広告バナー4アーキタイプ</div>
+              <div class="gantt-track"><div class="gantt-bar p3" style="left:50%; width:25%;"></div></div>
+            </div>
+          </div>
+          <div class="gantt-phase">
+            <div class="gantt-phase-header"><span class="gantt-phase-dot p4"></span><span class="gantt-phase-name">P4 集客（Meta）</span><span class="gantt-phase-count">7タスク</span></div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">4-1</span>ビジネスポートフォリオ作成<span class="gantt-badge client">クライアント</span></div>
+              <div class="gantt-track"><div class="gantt-bar p4" style="left:0%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">4-2</span>Facebookページ作成</div>
+              <div class="gantt-track"><div class="gantt-bar p4" style="left:58.3333%; width:8.3333%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">4-3</span>Instagram連携</div>
+              <div class="gantt-track"><div class="gantt-bar p4" style="left:58.3333%; width:8.3333%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">4-4</span>広告アカウント整備</div>
+              <div class="gantt-track"><div class="gantt-bar p4" style="left:58.3333%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">4-5</span>ピクセル/カタログ/計測実装</div>
+              <div class="gantt-track"><div class="gantt-bar p4" style="left:66.6667%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">4-6</span>配信設計・KPI最終</div>
+              <div class="gantt-track"><div class="gantt-bar p4" style="left:75%; width:8.3333%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">4-7</span>テスト入稿<span class="gantt-badge lead">リードタイム</span></div>
+              <div class="gantt-track"><div class="gantt-bar p4" style="left:75%; width:16.6667%;"></div></div>
+            </div>
+          </div>
+          <div class="gantt-phase">
+            <div class="gantt-phase-header"><span class="gantt-phase-dot p5"></span><span class="gantt-phase-name">P5 統合テスト→公開</span><span class="gantt-phase-count">4タスク</span></div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">5-1</span>ローンチ前最終チェック</div>
+              <div class="gantt-track"><div class="gantt-bar p5" style="left:83.3333%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">5-2</span>通しテスト注文</div>
+              <div class="gantt-track"><div class="gantt-bar p5" style="left:91.6667%; width:8.3333%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">5-3</span>ティザー投稿(7日助走)</div>
+              <div class="gantt-track"><div class="gantt-bar p5" style="left:83.3333%; width:16.6667%;"></div></div>
+            </div>
+            <div class="gantt-row">
+              <div class="gantt-row-label"><span class="wid">5-4</span>本ローンチ<span class="gantt-badge launch">LAUNCH</span></div>
+              <div class="gantt-track"><div class="gantt-bar launch" style="left:91.6667%; width:8.3333%;"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="gantt-legend">
+          <div class="gantt-legend-item"><i class="p0"></i>P0 仕込み</div>
+          <div class="gantt-legend-item"><i class="p1"></i>P1 供給（直行便）</div>
+          <div class="gantt-legend-item"><i class="p2"></i>P2 売り場（Shopify）</div>
+          <div class="gantt-legend-item"><i class="p3"></i>P3 見せ方（Higgsfield）</div>
+          <div class="gantt-legend-item"><i class="p4"></i>P4 集客（Meta）</div>
+          <div class="gantt-legend-item"><i class="p5"></i>P5 統合テスト→公開</div>
+          <div class="gantt-legend-item"><span class="gantt-badge client" style="margin-right:2px;">クライアント</span>クライアント側の対応タスク</div>
+          <div class="gantt-legend-item"><span class="gantt-badge lead" style="margin-right:2px;">リードタイム</span>外部発注などで前倒し着手が必要なタスク</div>
+          <div class="gantt-legend-item"><span class="gantt-badge launch" style="margin-right:2px;">LAUNCH</span>ローンチ当日</div>
+        </div>
+      </div>
+      <div class="gantt-kicker-row">
+        <div class="plan-kicker" style="margin-top:26px;">P6 運用フェーズ（ローンチ後・開始日未確定の継続タスク）</div>
+      </div>
+      <div class="gantt-ongoing">
+        <div class="gantt-ongoing-item"><span class="wid" style="font-size:9.5px; color:#A6A196; font-family:'Poppins','Century Gothic',sans-serif;">6-1</span><div style="font-size:13px; font-weight:700; color:var(--charcoal); margin-top:6px;">日次/週次レポート</div><div style="font-size:11.5px; color:var(--dusty-deep); margin-top:6px; line-height:1.6;">広告・売上・在庫の定例レポーティング</div></div>
+        <div class="gantt-ongoing-item"><span class="wid" style="font-size:9.5px; color:#A6A196; font-family:'Poppins','Century Gothic',sans-serif;">6-2</span><div style="font-size:13px; font-weight:700; color:var(--charcoal); margin-top:6px;">広告改善</div><div style="font-size:11.5px; color:var(--dusty-deep); margin-top:6px; line-height:1.6;">クリエイティブ／配信設計のPDCA運用</div></div>
+        <div class="gantt-ongoing-item"><span class="wid" style="font-size:9.5px; color:#A6A196; font-family:'Poppins','Century Gothic',sans-serif;">6-3</span><div style="font-size:13px; font-weight:700; color:var(--charcoal); margin-top:6px;">在庫監視・CRM</div><div style="font-size:11.5px; color:var(--dusty-deep); margin-top:6px; line-height:1.6;">直行便在庫のモニタリングと顧客対応</div></div>
+      </div>
+      <div class="source-note">出所：Brand Hatch ローンチスケジュール・ダッシュボード（2026年7月時点、全タスク「未着手」）</div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 主要KPI -->
+<section class="plan-section" id="kpi">
+  <div class="plan-wrap wide">
+    <div class="chapter-tag"><div class="chapter-num">13</div><div class="chapter-eyebrow">Key Metrics</div></div>
+    <div class="chapter-title">事業計画の年間ブレンド値を基準に、月次で進捗をモニタリングする。</div>
+    <div class="chapter-lede">主要KPIは事業計画1期目の実数を基準値とし、補助指標は参考レンジとして併記します。</div>
+    <div class="chapter-body">
+      <div class="plan-kicker">事業計画KPI（1期目基準値）</div>
+      <table class="plan-table">
+        <tr><th>KPI名</th><th>内容・目的</th><th>1期目基準値</th></tr>
+        <tr><td>売上</td><td>月間総売上高</td><td>¥79,688（1ヶ月目）→¥6,994,286（12ヶ月目）</td></tr>
+        <tr><td>注文件数</td><td>月間総注文数</td><td>9件（1ヶ月目）→823件（12ヶ月目）／年間3,447件</td></tr>
+        <tr><td>AOV</td><td>平均注文単価</td><td>¥8,500（固定）</td></tr>
+        <tr><td>CVR</td><td>購入率</td><td>0.30%→1.60%／年間ブレンド1.32%</td></tr>
+        <tr><td>CPA</td><td>顧客獲得単価</td><td>¥26,667→¥2,188／年間ブレンド¥2,916</td></tr>
+        <tr><td>ROAS</td><td>広告費対効果</td><td>31.9%→388.6%／年間ブレンド291.5%</td></tr>
+        <tr><td>原価率／粗利率</td><td>商品原価の比率</td><td>40.00%／60.00%（固定）</td></tr>
+        <tr><td>送料比率／キャンセル比率</td><td>売上に対する送料負担／受注に対するキャンセル率</td><td>9.65%／2.50%（共に固定）</td></tr>
+        <tr><td>最終利益率</td><td>運用費控除後の利益率</td><td>年間3.72%／8ヶ月目に単月黒字化</td></tr>
+      </table>
+      <div class="plan-kicker" style="margin-top:26px; margin-bottom:12px;">補助モニタリング指標（事業計画には含まれない参考レンジ）</div>
+      <div class="kpi-row">
+        <div class="kpi-item"><div class="kpi-num" style="font-size:22px;">¥1,200<small>以下</small></div><div class="kpi-label">CPM</div></div>
+        <div class="kpi-item"><div class="kpi-num" style="font-size:22px;">2.5<small>%以上</small></div><div class="kpi-label">CTR</div></div>
+        <div class="kpi-item"><div class="kpi-num" style="font-size:22px;">15<small>%以上</small></div><div class="kpi-label">カート追加率</div></div>
+        <div class="kpi-item"><div class="kpi-num" style="font-size:22px;">60<small>%以上</small></div><div class="kpi-label">チェックアウト率</div></div>
+      </div>
+      <div class="small" style="margin-top:14px;">補助指標は業界一般値からの参考レンジであり、事業計画の確定値ではありません。月次で実数と乖離が出た場合は速やかに見直します。</div>
+      <div class="source-note">出所：Brand Hatch「TICKA｜Apple Watch周辺ブランド 事業計画」（2026年2月）</div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 リスク・次のアクション -->
+<section class="plan-section tint" id="risk">
+  <div class="plan-wrap">
+    <div class="chapter-tag"><div class="chapter-num">14</div><div class="chapter-eyebrow">Risk &amp; Next Actions</div></div>
+    <div class="chapter-title">リスク・次のアクション</div>
+    <div class="chapter-lede">プロジェクトの潜在的なリスクを特定し、次のステップを明確化します。</div>
+    <div class="chapter-body plan-grid-2">
+      <div class="plan-card">
+        <div class="plan-kicker">リスク一覧</div>
+        <div class="risk-item"><b>トレンド変化：</b>市場ニーズの急激な変動（カラー・素材の流行り廃り）</div>
+        <div class="risk-item"><b>広告CPC高騰：</b>競合増加による出稿コスト増、CPA改善ペースの遅延</div>
+        <div class="risk-item"><b>在庫リードタイム：</b>ドロップシッピング特有の生産・輸送遅延リスク</div>
+        <div class="risk-item"><b>品質ばらつき：</b>仕入れ先まかせのDSゆえの品質・配送品質のばらつき</div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-kicker">リスク対策案</div>
+        <div class="risk-item"><b>トレンド対策：</b>代替クリエイティブの事前準備と定期的な市場調査</div>
+        <div class="risk-item"><b>CPC対策：</b>UGC活用とオーガニック施策強化</div>
+        <div class="risk-item"><b>在庫対策：</b>入庫頻度の最適化とバッファ確保、複数仕入れ先の確保</div>
+        <div class="risk-item"><b>品質対策：</b>サンプル検品の徹底、レビュー監視による早期異常検知</div>
+      </div>
+    </div>
+    <div class="plan-kicker" style="margin-top:26px;">今後のアクション</div>
+    <div class="plan-grid-3">
+      <div class="milestone-card"><div class="milestone-period">①追加ヒアリング</div><div style="font-size:12.5px; line-height:1.7;">仕入れ先候補の具体的なリードタイム・最小ロットの追加ヒアリング</div></div>
+      <div class="milestone-card"><div class="milestone-period">②決定事項</div><div style="font-size:12.5px; line-height:1.7;">ブランド名はTICKAに正式決定。初期ラインナップ・価格帯・ローンチ時期の最終確定と、TICKA名義での商標・.comドメイン取得交渉を次のステップとして進める</div></div>
+      <div class="milestone-card"><div class="milestone-period">③想定スケジュール</div><div style="font-size:12.5px; line-height:1.7;">ローンチ目標月の設定、準備期間の明確化</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">TICKA</div>
+  <div class="foot-links"><a href="index.html">TOP</a><a href="index.html#products">ALL BANDS</a><a href="index.html#collection">COLLECTION</a></div>
+  <div class="foot-copy">© 2026 TICKA. Brand Proposal — Reivy Inc. / Brand Hatch</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>TICKA｜Apple Watch周辺機器ブランド ECサイトモック</title>
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  :root{
+    --charcoal:#3B3733; --charcoal-deep:#2A2723; --offwhite:#F3F1EC;
+    --dusty:#71828E; --dusty-deep:#4F5C63; --text:#4A473F; --hair:#DEDAD1;
+    --tint:rgba(113,130,142,0.08);
+  }
+  html,body{ background:#fff; color:var(--text); font-family:"Noto Sans CJK JP","Noto Sans JP",sans-serif; }
+  a{ color:inherit; text-decoration:none; }
+  .gothic{ font-family:"Noto Sans CJK JP Light","Noto Sans CJK JP",sans-serif; font-weight:400; }
+  .latin{ font-family:"Poppins","Century Gothic",sans-serif; font-weight:600; }
+  .wrap{ max-width:1240px; margin:0 auto; padding:0 40px; }
+
+  /* Header */
+  header{ display:flex; align-items:center; justify-content:space-between; padding:22px 48px; border-bottom:1px solid var(--hair); }
+  .logo{ font-family:"Poppins","Century Gothic",sans-serif; font-weight:700; font-size:22px; letter-spacing:1px; color:var(--charcoal); }
+  .logo span{ font-family:"Noto Sans CJK JP Light","Noto Sans CJK JP",sans-serif; font-weight:400; font-size:0.62em; }
+  nav.main-nav{ display:flex; gap:40px; }
+  nav.main-nav a{ font-size:13px; letter-spacing:2px; font-weight:700; color:var(--charcoal); text-transform:uppercase; }
+  .head-icons{ display:flex; gap:22px; font-size:13px; letter-spacing:1px; color:var(--dusty-deep); }
+
+  /* Hero */
+  .hero{ position:relative; height:640px; background-size:cover; background-position:center 42%; display:flex; align-items:flex-end; }
+  .hero::before{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(20,18,16,0.55), rgba(20,18,16,0.02) 55%); }
+  .hero-inner{ position:relative; z-index:1; padding:0 48px 56px; color:#fff; }
+  .hero-eyebrow{ font-size:12px; letter-spacing:5px; font-weight:700; text-transform:uppercase; color:#EDEAE2; }
+  .hero-title{ font-family:"Noto Sans CJK JP Light","Noto Sans CJK JP",sans-serif; font-weight:400; font-size:40px; margin-top:14px; line-height:1.45; text-shadow:0 2px 10px rgba(0,0,0,0.25); }
+  .hero-cta{ display:inline-block; margin-top:26px; padding:13px 34px; background:#fff; color:var(--charcoal); font-size:12.5px; letter-spacing:2px; font-weight:700; border-radius:2px; }
+
+  /* Section titles */
+  .sec{ padding:64px 48px; }
+  .sec-head{ text-align:center; margin-bottom:38px; }
+  .sec-eyebrow{ font-size:11.5px; letter-spacing:4px; font-weight:700; color:var(--dusty-deep); text-transform:uppercase; }
+  .sec-title{ font-family:"Noto Sans CJK JP Light","Noto Sans CJK JP",sans-serif; font-weight:400; font-size:26px; color:var(--charcoal); margin-top:10px; }
+  .sec-sub{ font-size:12.5px; color:var(--dusty-deep); margin-top:8px; }
+
+  /* Size chips */
+  .size-row{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:26px; max-width:1080px; margin:0 auto; }
+  .size-chip{ display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; border-radius:50%; background:var(--offwhite); border:1px solid var(--hair); color:var(--charcoal); font-weight:700; }
+  .size-chip .num{ font-family:"Poppins","Century Gothic",sans-serif; }
+  .size-chip .sub{ font-size:8.5px; font-weight:700; color:var(--dusty-deep); margin-top:2px; letter-spacing:0.3px; }
+  .size-chip.sm{ width:88px; height:88px; }
+  .size-chip.sm .num{ font-size:15px; }
+  .size-chip.md{ width:112px; height:112px; }
+  .size-chip.md .num{ font-size:13px; line-height:1.3; }
+  .size-chip.lg{ width:142px; height:142px; padding:8px; }
+  .size-chip.lg .num{ font-size:11px; line-height:1.35; }
+
+  /* Product grid (ranking) */
+  .prod-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:34px 22px; max-width:860px; margin:0 auto; }
+  .prod-card{ text-align:center; }
+  .prod-photo{ width:100%; aspect-ratio:1/1; border-radius:50%; background:var(--offwhite); border:1px solid var(--hair); display:flex; align-items:center; justify-content:center; position:relative; }
+  .prod-photo img{ width:84%; height:84%; object-fit:contain; border-radius:50%; }
+  .rank-badge{ position:absolute; top:2px; left:2px; width:38px; height:38px; border-radius:50%; background:var(--charcoal); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1; box-shadow:0 2px 8px rgba(59,55,51,0.35); z-index:2; }
+  .rank-badge .rk-no{ font-family:"Poppins","Century Gothic",sans-serif; font-weight:700; font-size:15px; }
+  .rank-badge .rk-lb{ font-size:6px; letter-spacing:0.5px; margin-top:1px; }
+  .prod-card.rk1 .prod-photo{ border:1.5px solid var(--charcoal); }
+  .prod-card.rk1 .rank-badge{ width:46px; height:46px; background:var(--charcoal-deep); }
+  .prod-card.rk1 .rank-badge .rk-no{ font-size:18px; }
+  .prod-name{ font-size:12.5px; font-weight:700; color:var(--charcoal); margin-top:16px; }
+  .prod-price{ font-size:11.5px; color:var(--dusty-deep); margin-top:3px; }
+  .placeholder-note{ text-align:center; font-size:10.5px; color:#A6A196; font-style:italic; margin-top:34px; }
+
+  /* Collections — by material, and by scene (both, so any preference works) */
+  .coll-subhead{ display:flex; align-items:center; gap:14px; max-width:1180px; margin:0 auto 20px; }
+  .coll-subhead .ln{ flex:1; height:1px; background:var(--hair); }
+  .coll-subhead .lb{ font-size:11px; letter-spacing:3px; font-weight:700; color:var(--dusty-deep); text-transform:uppercase; white-space:nowrap; }
+  .coll-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; max-width:1180px; margin:0 auto; }
+  .coll-card{ position:relative; height:420px; border-radius:4px; overflow:hidden; display:flex; flex-direction:column; align-items:center; text-align:center; padding:34px 26px 30px; background-size:cover; background-position:center; }
+  .coll-card.leather{ background-image:linear-gradient(150deg,rgba(30,22,16,0.32),rgba(20,15,11,0.55)), url('assets/material-leather-texture.jpg'); }
+  .coll-card.silicone{ background:linear-gradient(150deg,#F2EEE3 0%,#E4DECE 55%,#D8CFB8 100%); }
+  .coll-card.stainless{ background:linear-gradient(115deg,#8D8880 0%,#DCD8CE 42%,#B8B3A7 58%,#6E6A62 100%); }
+  .coll-photo{ flex:1; width:100%; display:flex; align-items:center; justify-content:center; }
+  .coll-photo img{ width:78%; height:78%; object-fit:contain; filter:drop-shadow(0 10px 18px rgba(0,0,0,0.18)); }
+  .coll-jp{ font-size:11px; letter-spacing:1.5px; }
+  .coll-en{ font-family:"Poppins","Century Gothic",sans-serif; font-weight:700; font-size:23px; margin-top:6px; letter-spacing:1px; }
+  .coll-cta{ font-size:10.5px; letter-spacing:1.5px; margin-top:12px; border-bottom:1px solid currentColor; display:inline-block; padding-bottom:2px; text-transform:uppercase; opacity:0.85; }
+  .coll-card.leather .coll-jp{ color:#D8CFC2; } .coll-card.leather .coll-en, .coll-card.leather .coll-cta{ color:#fff; }
+  .coll-card.silicone .coll-jp, .coll-card.silicone .coll-en, .coll-card.silicone .coll-cta{ color:var(--charcoal); }
+  .coll-card.stainless .coll-jp{ color:#3A3733; } .coll-card.stainless .coll-en, .coll-card.stainless .coll-cta{ color:var(--charcoal-deep); }
+
+  /* Named line collections — brand-within-brand differentiation (kept alongside material) */
+  .line-note{ text-align:center; font-size:12px; color:var(--dusty-deep); max-width:1180px; margin:0 auto 20px; }
+  .line-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; max-width:1180px; margin:0 auto; }
+  .line-card{ position:relative; height:300px; border-radius:4px; overflow:hidden; background-size:cover; background-position:center; display:flex; align-items:flex-end; }
+  .line-card::before{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(20,18,16,0.65), rgba(20,18,16,0.08) 55%); }
+  .line-inner{ position:relative; z-index:1; padding:22px; color:#fff; }
+  .line-no{ font-family:"Poppins","Century Gothic",sans-serif; font-size:10px; letter-spacing:2px; color:rgba(255,255,255,0.72); }
+  .line-jp{ font-size:11px; letter-spacing:1px; color:#EDEAE2; margin-top:6px; }
+  .line-en{ font-family:"Poppins","Century Gothic",sans-serif; font-weight:700; font-size:21px; margin-top:4px; letter-spacing:0.5px; }
+  .line-cta{ font-size:10.5px; letter-spacing:1.5px; margin-top:10px; border-bottom:1px solid rgba(255,255,255,0.7); display:inline-block; padding-bottom:2px; text-transform:uppercase; }
+  .line-tag{ font-size:9.5px; letter-spacing:1px; color:rgba(255,255,255,0.75); margin-top:8px; text-transform:uppercase; }
+  .l-axis{ background:linear-gradient(135deg,#3A3833,#57534A); }
+  .l-forge{ background:linear-gradient(135deg,#8B8F91,#54585B); }
+  .l-trek{ background:linear-gradient(135deg,#6E6B54,#48462E); }
+  .l-dash{ background:linear-gradient(135deg,#37474A,#1F2B29); }
+  .l-mist{ background:linear-gradient(135deg,#CDD3D6,#A7B2BA); }
+  .l-bloom{ background:linear-gradient(135deg,#CBA490,#A6735A); }
+  .l-muse{ background:linear-gradient(135deg,#E6DBC7,#C7B591); }
+
+  footer{ border-top:1px solid var(--hair); padding:40px 48px; display:flex; justify-content:space-between; align-items:center; }
+  .foot-logo{ font-family:"Poppins","Century Gothic",sans-serif; font-weight:700; font-size:15px; color:var(--charcoal); }
+  .foot-links{ display:flex; gap:26px; font-size:11px; color:var(--dusty-deep); letter-spacing:0.5px; }
+  .foot-copy{ font-size:10.5px; color:#A6A196; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">TICKA</div>
+  <nav class="main-nav">
+    <a href="#size">SIZE</a>
+    <a href="#products">ALL BANDS</a>
+    <a href="#collection">COLLECTION</a>
+    <a href="proposal.html">PROPOSAL</a>
+  </nav>
+  <div class="head-icons"><span>SEARCH</span><span>BAG (0)</span></div>
+</header>
+
+<section class="hero" style="background-image:url('assets/hero-new-toplevel.jpg'); background-position:center 60%;">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">New Arrival</div>
+    <div class="hero-title">あなたの時間は、<br>あなたが決める。</div>
+    <a class="hero-cta" href="#products">SHOP NOW</a>
+  </div>
+</section>
+
+<section class="sec" id="size" style="background:#fff;">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Shop by Size</div>
+    <div class="sec-title">お使いのApple Watchのサイズからさがす</div>
+    <div class="sec-sub">対応ケースサイズ・世代別に、ぴったりの一本を見つけてください。</div>
+  </div>
+  <div class="size-row">
+    <div class="size-chip sm"><div class="num">38<span style="font-size:9px;">mm</span></div></div>
+    <div class="size-chip sm"><div class="num">40<span style="font-size:9px;">mm</span></div></div>
+    <div class="size-chip sm"><div class="num">41<span style="font-size:9px;">mm</span></div></div>
+    <div class="size-chip sm"><div class="num">42<span style="font-size:9px;">mm</span></div></div>
+    <div class="size-chip sm"><div class="num">44<span style="font-size:9px;">mm</span></div></div>
+    <div class="size-chip sm"><div class="num">45<span style="font-size:9px;">mm</span></div></div>
+    <div class="size-chip sm"><div class="num">49<span style="font-size:9px;">mm</span></div></div>
+    <div class="size-chip sm"><div class="num" style="font-size:13px;">Free</div></div>
+    <div class="size-chip sm"><div class="num">46<span style="font-size:9px;">mm</span></div></div>
+    <div class="size-chip md"><div class="num">42mm<br>Series10/11</div></div>
+    <div class="size-chip lg"><div class="num">38 / 40 / 41 / 42mm<br>(Series10/11)</div></div>
+    <div class="size-chip lg"><div class="num">42 / 44 / 45 /<br>46 / 49mm</div></div>
+  </div>
+</section>
+
+<section class="sec" id="products" style="background:var(--offwhite);">
+  <div class="sec-head">
+    <div class="sec-eyebrow">All Bands — Ranking</div>
+    <div class="sec-title">丸型・白抜きの商品写真で、迷わず選べる一覧。</div>
+    <div class="sec-sub">人気順にならぶ、売れ筋ランキング。</div>
+  </div>
+  <div class="prod-grid">
+    <div class="prod-card rk1"><div class="prod-photo"><div class="rank-badge"><span class="rk-no">1</span><span class="rk-lb">RANK</span></div><img src="assets/r3c3.png"></div><div class="prod-name">Saddle Leather</div><div class="prod-price">¥3,980</div></div>
+    <div class="prod-card"><div class="prod-photo"><div class="rank-badge"><span class="rk-no">2</span><span class="rk-lb">RANK</span></div><img src="assets/r2c1.png"></div><div class="prod-name">Rose Silicone</div><div class="prod-price">¥2,480</div></div>
+    <div class="prod-card"><div class="prod-photo"><div class="rank-badge"><span class="rk-no">3</span><span class="rk-lb">RANK</span></div><img src="assets/r1c2.png"></div><div class="prod-name">Milanese Silver</div><div class="prod-price">¥3,480</div></div>
+    <div class="prod-card"><div class="prod-photo"><div class="rank-badge"><span class="rk-no">4</span><span class="rk-lb">RANK</span></div><img src="assets/r2c2.png"></div><div class="prod-name">Starlight Sport</div><div class="prod-price">¥2,480</div></div>
+    <div class="prod-card"><div class="prod-photo"><div class="rank-badge"><span class="rk-no">5</span><span class="rk-lb">RANK</span></div><img src="assets/r1c1.png"></div><div class="prod-name">Tortoise Loop</div><div class="prod-price">¥3,980</div></div>
+    <div class="prod-card"><div class="prod-photo"><div class="rank-badge"><span class="rk-no">6</span><span class="rk-lb">RANK</span></div><img src="assets/r3c2.png"></div><div class="prod-name">Braided Graphite</div><div class="prod-price">¥3,280</div></div>
+    <div class="prod-card"><div class="prod-photo"><div class="rank-badge"><span class="rk-no">7</span><span class="rk-lb">RANK</span></div><img src="assets/r2c3.png"></div><div class="prod-name">Pink Sand Sport</div><div class="prod-price">¥2,480</div></div>
+    <div class="prod-card"><div class="prod-photo"><div class="rank-badge"><span class="rk-no">8</span><span class="rk-lb">RANK</span></div><img src="assets/r1c3.png"></div><div class="prod-name">Braided Starlight</div><div class="prod-price">¥3,280</div></div>
+    <div class="prod-card"><div class="prod-photo"><div class="rank-badge"><span class="rk-no">9</span><span class="rk-lb">RANK</span></div><img src="assets/r3c1.png"></div><div class="prod-name">Forest Green</div><div class="prod-price">¥2,680</div></div>
+  </div>
+  <div class="placeholder-note">※商品写真・ランキング順位は仮のものです。ご提供いただく実商品写真・実売上データに差し替え予定です。</div>
+</section>
+
+<section class="sec" id="collection" style="background:#fff;">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Collection</div>
+    <div class="sec-title">選び方も、あなたが決める。</div>
+    <div class="sec-sub">色で、サイズで、素材で、シーンで。どこから選んでも、たどり着く先はあなたの一本。</div>
+  </div>
+
+  <div class="coll-subhead"><div class="ln"></div><div class="lb">By Material</div><div class="ln"></div></div>
+  <div class="coll-grid">
+    <div class="coll-card leather">
+      <div class="coll-jp">きちんと向き合う時間に、上質な一本を</div>
+      <div class="coll-en">LEATHER</div>
+      <div class="coll-photo"><img src="assets/r3c3.png" alt="Leather band"></div>
+      <div class="coll-cta">Shop the collection</div>
+    </div>
+    <div class="coll-card silicone">
+      <div class="coll-jp">軽やかに動く時間に、身軽な一本を</div>
+      <div class="coll-en">SILICONE</div>
+      <div class="coll-photo"><img src="assets/r2c1.png" alt="Silicone band"></div>
+      <div class="coll-cta">Shop the collection</div>
+    </div>
+    <div class="coll-card stainless">
+      <div class="coll-jp">凛と引き締まる時間に、芯のある一本を</div>
+      <div class="coll-en">STAINLESS</div>
+      <div class="coll-photo"><img src="assets/r1c2.png" alt="Stainless band"></div>
+      <div class="coll-cta">Shop the collection</div>
+    </div>
+  </div>
+
+  <div class="coll-subhead" style="margin-top:50px;"><div class="ln"></div><div class="lb">By Line</div><div class="ln"></div></div>
+  <div class="line-note">性別・素材・スタイルを軸に束ねた、名前のある7つのサブブランド。オフィスの日も、汗をかく日も、休日も——一人の中にある、いくつものシーンを着替える。</div>
+  <div class="line-grid">
+    <div class="line-card l-axis">
+      <div class="line-inner"><div class="line-no">01</div><div class="line-jp">背筋が伸びる日に、迷いなく決まる一本を</div><div class="line-en">AXIS</div><div class="line-tag">Unisex ・ Integrated Case</div><div class="line-cta">Shop the collection</div></div>
+    </div>
+    <div class="line-card l-forge">
+      <div class="line-inner"><div class="line-no">02</div><div class="line-jp">無骨に、でも品よく。手元を引き締める一本を</div><div class="line-en">FORGE</div><div class="line-tag">Men ・ Stainless</div><div class="line-cta">Shop the collection</div></div>
+    </div>
+    <div class="line-card l-trek">
+      <div class="line-inner"><div class="line-no">03</div><div class="line-jp">気負わず出かける日に、頼れる一本を</div><div class="line-en">TREK</div><div class="line-tag">Men ・ Nylon</div><div class="line-cta">Shop the collection</div></div>
+    </div>
+    <div class="line-card l-dash">
+      <div class="line-inner"><div class="line-no">04</div><div class="line-jp">汗をかく時間も、身軽に動ける一本を</div><div class="line-en">DASH</div><div class="line-tag">Unisex ・ Sports</div><div class="line-cta">Shop the collection</div></div>
+    </div>
+    <div class="line-card l-mist" style="grid-column:span 2;">
+      <div class="line-inner"><div class="line-no">05</div><div class="line-jp">肌にやさしく、一日中つけていたい一本を</div><div class="line-en">MIST</div><div class="line-tag">Women ・ Nylon</div><div class="line-cta">Shop the collection</div></div>
+    </div>
+    <div class="line-card l-bloom">
+      <div class="line-inner"><div class="line-no">06</div><div class="line-jp">オンとオフの境目に、ちょうどいい一本を</div><div class="line-en">BLOOM</div><div class="line-tag">Women ・ Office Casual</div><div class="line-cta">Shop the collection</div></div>
+    </div>
+    <div class="line-card l-muse">
+      <div class="line-inner"><div class="line-no">07</div><div class="line-jp">休日の自分に、少し特別な一本を</div><div class="line-en">MUSE</div><div class="line-tag">Women ・ Weekend</div><div class="line-cta">Shop the collection</div></div>
+    </div>
+  </div>
+  <div class="placeholder-note" style="text-align:center; margin-top:14px;">※上記はトンマナ検証用の仮のグラデーション配色です。本番はAI画像生成/実写のビジュアルに差し替え予定です。</div>
+</section>
+
+<footer>
+  <div class="foot-logo">TICKA</div>
+  <div class="foot-links"><a href="#">SHIPPING</a><a href="#">RETURNS</a><a href="#">CONTACT</a><a href="#">INSTAGRAM</a></div>
+  <div class="foot-copy">© 2026 TICKA. Design mock — Benchmark: poppy-tokyo.com</div>
+</footer>
+
+</body>
+</html>
